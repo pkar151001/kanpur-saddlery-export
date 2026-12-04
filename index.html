@@ -3,136 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kanpur Saddlery Export Prototype</title>
+<title>Kanpur Saddlery Export Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1722;--hero:#10324a;--card:#122434;--card2:#12393a;--line:#274459;--ink:#eaf3fa;--mute:#9db5c7;--acc:#f2b84b;--bad:#ff8f86;--warn:#f2b84b;--good:#5fd6a0;--chip:#17303f;--cream:#e8f1f8;--dark:#10324a;--acc2:#f2b84b;--pos:#5fd6a0;--neg:#ff8f86}
+:root{--bg:#f4efe3;--green:#123d2e;--green2:#0e3124;--card:#fffdf7;--card2:#eef4ee;--line:#ddd3bd;--ink:#14281f;--mute:#4b5f55;--acc:#c8372d;--blue:#2b5fa8;--gold:#e6c27a;--bad:#b3392b;--warn:#a86a12;--good:#1f7a4d;--chip:#f1e8d3;--cream:#f4efe3;--acc2:#2b5fa8;--pos:#1f7a4d;--neg:#b3392b;--serif:"Young Serif",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-h1,h2,h3{font-family:Fraunces,"DM Sans",system-ui,sans-serif;line-height:1.15}
-a{color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15}
+a{color:#1d5a43}a:hover{color:var(--green)}
 small,.mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:var(--hero);padding:2.2rem 1rem 2.6rem}
-.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
-@media (max-width:860px){.hero-in{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:800;color:#ffffff;margin:0 0 .8rem}
-.hero p{color:#cfe3f2;margin:.4rem 0}
-.hero .src{color:#8fb0c8;font-size:.95rem}
-.sumcard{position:relative;background:#0e2030;border:1px solid #3d6a88;border-radius:14px;padding:1rem 1.2rem 1.1rem;box-shadow:9px 9px 0 #1f5f86}
-.sumcard .k{font-size:.85rem;color:var(--mute)}
-.sumcard h2{font-size:1.6rem;margin:.1rem 0;font-weight:800}
-.sumcard .sub{font-size:.85rem;color:var(--mute);max-width:70%}
-.seal{position:absolute;top:.9rem;right:.9rem;width:92px;height:92px;border:3px solid var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--acc);font:800 .7rem/1.15 Fraunces,sans-serif;transform:rotate(-8deg);letter-spacing:.04em}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.4rem;margin-top:1rem;border-top:2px dashed var(--line);padding-top:.8rem}
-.t span{display:block;font-size:.8rem;color:var(--mute)}
-.t b{display:block;font-family:Fraunces,sans-serif;font-size:1.25rem;font-weight:700;line-height:1.25}
-.t b.big{font-size:2rem;color:#5fd6a0;font-weight:800}
+.in{max-width:1200px;margin:0 auto}
+.ic{width:24px;height:24px;flex:none}
+svg.ic{color:inherit}
+.topbar{background:var(--green2);color:var(--cream);padding:.7rem 1rem}
+.topbar .in{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+.brand .ic{width:26px;height:26px;color:var(--gold)}
+.ctrls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.ctrls label{font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+.ctrls select{width:auto;display:inline-block;min-height:44px;margin:0;padding:0 .9rem;border:0;border-radius:4px;background:var(--cream);color:var(--ink);font:inherit;font-weight:600}
+.ctrls button{min-height:44px}
+#resetBtn{background:var(--acc);border-color:var(--acc);color:#fff}
+#resetBtn:hover{background:#a42a22}
+#copyBtn{background:transparent;border-color:var(--cream);color:var(--cream)}
+#copyBtn:hover{background:#1d4a3a}
+#copyMsg{color:var(--gold)}
+.hero{background:var(--green);color:var(--cream);padding:3.4rem 1rem 3.4rem}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;align-items:start}
+.eye{font-size:.82rem;font-weight:600;color:var(--gold);margin:0 0 .75rem;letter-spacing:.05em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,4.6vw,3.75rem);line-height:1.03;margin:0;color:#fff}
+.hero .lede{font-size:1.06rem;color:#cfe0d6;max-width:560px;margin:1rem 0 0}
+.prod{display:inline-flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:1.1rem 0 0;padding:.5rem .9rem;border:1px solid #3e6b59;border-radius:4px;font-size:.88rem;color:#cfe0d6}
+.prod .ic{width:20px;height:20px;color:var(--gold)}
+.prod b{color:#fff;font-weight:600}
+.verd{display:flex;gap:.9rem;align-items:flex-start;background:var(--cream);color:var(--ink);border-radius:6px;padding:1rem 1.1rem;border-left:8px solid var(--gold);margin:1.6rem 0 0}
+.verd .ic{width:32px;height:32px;color:var(--acc)}
+.verd.bad{border-left-color:var(--acc)}
+.verd b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:.1rem}
+.verd span span{font-size:.95rem}
+#copyBox{display:none;width:100%;margin-top:1rem;background:var(--cream);color:var(--ink);border:0;border-radius:6px;padding:.7rem;font:inherit;font-size:.9rem}
+.hero .src{font-size:.82rem;color:#a9c3b6;margin:.8rem 0 0;max-width:560px}
+.panel{background:var(--card);color:var(--ink);border-radius:14px;padding:1.25rem 1.4rem .6rem;box-shadow:0 10px 0 var(--green2)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;border-bottom:2px solid var(--green);padding-bottom:.6rem;margin-bottom:.2rem}
+.ph h2{font-size:1.4rem;margin:0}
+.ph span{font-size:.82rem;color:var(--mute)}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem}
+.r{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;column-gap:.75rem;align-items:center;padding:.7rem 0;border-bottom:1px solid #e6dcc7}
+.r .ib{grid-row:1 / span 2;width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.r .ib.red{background:var(--acc);color:#fff}
+.r .ib .ic{width:22px;height:22px}
+.r .kl{font-size:.78rem;color:var(--mute);line-height:1.3}
+.r b{font-family:var(--serif);font-weight:400;font-size:1.06rem;line-height:1.3;overflow-wrap:anywhere}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
-.btn,button{font:inherit;font-weight:600;border:2px solid var(--cream);background:#0e2030;color:var(--cream);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
-button:hover{background:#183247}
-nav.steps{position:sticky;top:0;z-index:10;background:var(--bg);padding:.9rem 1rem .5rem;border-bottom:1px solid #1b3447}
-.navin{max-width:1180px;margin:0 auto;display:flex;gap:.55rem;overflow-x:auto;align-items:center;padding-bottom:4px}
-nav.steps a{white-space:nowrap;text-decoration:none;color:var(--ink);border:2px solid #33566f;background:#0e2030;border-radius:10px;padding:.35rem 1rem .35rem .4rem;display:flex;align-items:center;gap:.5rem;font-weight:600}
-nav.steps a i{font-style:normal;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--dark);color:#6f93ad;display:flex;align-items:center;justify-content:center;font-size:.85rem}
-nav.steps a.on{background:var(--cream);color:#0b2236;border-color:var(--cream)}
-nav.steps a.on i{background:#0b2236;color:var(--cream)}
-#miniBar{display:none;margin-left:auto;white-space:nowrap;font-size:.8rem;color:var(--mute);padding-left:1rem}
-@media (max-width:1000px){#miniBar{display:none}}
-.layout{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 2rem}
+.btn,button{font:inherit;font-weight:600;border:2px solid var(--green);background:var(--card);color:var(--ink);border-radius:4px;padding:.45rem 1.1rem;cursor:pointer;min-height:40px}
+button:hover{background:#e9e1cd}
+nav.steps{position:sticky;top:0;z-index:10;background:var(--bg);padding:.7rem 1rem;border-bottom:4px solid var(--green)}
+.navin{max-width:1200px;margin:0 auto;display:flex;gap:.5rem;overflow-x:auto;align-items:center;scrollbar-width:none;-ms-overflow-style:none}
+.navin::-webkit-scrollbar{display:none}
+nav.steps a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--green);background:var(--card);border-radius:4px;padding:0 .85rem 0 .3rem;min-height:44px;display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;flex:none}
+nav.steps a i{font-style:normal;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+nav.steps a.on{background:var(--green);color:var(--cream)}
+nav.steps a.on i{background:var(--gold);color:var(--ink)}
+#miniBar{display:block;margin-left:auto;white-space:nowrap;font-size:.85rem;font-weight:500;color:var(--mute);padding-left:1rem}
+#miniBar{flex:none}
+@media (max-width:1420px){#miniBar{display:none}}
+.layout{max-width:1200px;margin:0 auto;padding:2.6rem 1rem 3rem}
 section.step{display:none}
 section.step.on{display:block}
-section.step>h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin:.3rem 0 .8rem}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem;align-items:stretch}
-@media (max-width:860px){.cols{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:1.1rem}
+.kick{display:flex;align-items:center;gap:.55rem;font-weight:700;color:var(--acc);margin:0;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.kick .ic{width:22px;height:22px}
+section.step>h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:.35rem 0 1rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.4rem;align-items:stretch}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;margin-bottom:1.4rem;align-items:start}
+#s2 .split{align-items:stretch}#s2 .stack{grid-template-rows:auto 1fr}#s2 .stack>.note{align-self:stretch}#s2 .stack>.card:last-child{height:auto}
+.split .grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.6rem}
+.stack{display:grid;gap:1.4rem}
+#sensTbl th,#sensTbl td{text-align:left}
+#stTbl td:nth-child(2),#tornTbl td:nth-child(2){white-space:nowrap}
+.inputs h3{margin:.2rem 0 .5rem}
+.inputs .grid>label.f small{font-size:.72rem;line-height:1.25}
+.split .kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.4rem}
+.split .kpi b{font-size:1.15rem}
+.money3 .card{overflow:hidden}
+@media (max-width:1100px){.split{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-bottom:1.4rem;align-items:stretch}
+.cols3 .card{margin-bottom:0}
+@media (max-width:1000px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.cols3 .card h3{font-size:1.2rem}
+.cols3 .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cols3 .kpis{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.cols3 .kpi b{font-size:1.2rem}
+.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;margin:.6rem 0}
+.pc .pr{display:grid;grid-template-columns:70px minmax(0,1fr) 60px;gap:.6rem;align-items:center;font-size:.88rem}
+.pc .pr b{text-align:right;font-weight:600}
+.test{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid #e6dcc7;font-size:.92rem}
+.test:last-child{border-bottom:0}
+.test .tk{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.8rem}
+.tk.p{background:var(--good)}.tk.w{background:var(--warn)}.tk.f{background:var(--bad)}
+.pc3 ul{margin:.2rem 0 .6rem 1.1rem}
+.pc3 h4{margin:.8rem 0 .3rem}
+.vd{border-left:6px solid var(--green);background:var(--card2);padding:.7rem .9rem;border-radius:4px;margin-top:.6rem}
+.vd b{font-family:var(--serif);font-weight:400;font-size:1.05rem;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;margin-bottom:1.4rem;min-width:0}
 .cols .card{margin-bottom:0}
-.card.g{background:var(--card2);border-color:#2a6a66}
-.card h3{font-size:1.25rem;font-weight:800;margin:0 0 .5rem}
-.card h4{font-size:1rem;margin:1rem 0 .4rem;font-family:Fraunces,sans-serif;color:var(--cream)}
-.ladder .lv{border-radius:12px;padding:.7rem 1rem;margin-bottom:.55rem;background:#183247;border:1px solid var(--line)}
-.ladder .lv b{font:800 1.3rem Fraunces,sans-serif;margin-right:.4rem}
-.ladder .l2{margin-left:1.6rem}.ladder .l3{margin-left:3.2rem;background:#12393a;border-color:#2a6a66}.ladder .l4{margin-left:4.8rem;background:var(--cream);color:#0b2236}
-.hugeN{font:800 3.4rem/1 Fraunces,sans-serif;margin:.4rem 0}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--mute)}
+.card.g{background:var(--card2);border-color:#bcd3c4}
+.card h3{font-size:1.35rem;margin:0 0 .7rem}
+.card h4{font-size:1.05rem;margin:1rem 0 .4rem;color:var(--green)}
+.ladder .lv{border-radius:10px;padding:.75rem 1rem;margin-bottom:.6rem;background:#f1e8d3;border:1px solid var(--line)}
+.ladder .lv b{font:400 1.35rem var(--serif);margin-right:.4rem}
+.ladder .l2{margin-left:1.6rem}.ladder .l3{margin-left:3.2rem;background:var(--card2);border-color:#bcd3c4}.ladder .l4{margin-left:4.8rem;background:var(--green);color:var(--cream);border-color:var(--green)}
+.hugeN{font:400 3.4rem/1 var(--serif);margin:.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid #e6dcc7;padding:.55rem .6rem;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.82rem}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .wrap{overflow-x:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
-label.f{display:block;font-size:.82rem;color:var(--mute)}
-label.f input,label.f select,select{display:block;width:100%;margin-top:3px;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:#091620;color:var(--ink);font:inherit}
-input[type=range]{accent-color:var(--acc);width:100%}
-input[type=checkbox]{accent-color:var(--acc);width:1.1rem;height:1.1rem}
-td input{background:#091620;color:var(--ink);border:1px solid var(--line);border-radius:6px}
-.badge{font-size:.68rem;border-radius:6px;padding:0 6px;margin-left:5px;border:1px solid var(--line);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));column-gap:.8rem;row-gap:0}
+.grid>label.f{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:4px;padding-bottom:.9rem;align-content:start}
+.grid>label.f .fl{align-self:end}
+.grid>label.f input{margin-top:0}
+.grid>label.f small{align-self:start}
+#rcaIn{grid-template-columns:minmax(0,1fr)}
+#rcaIn>label.f{grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:auto auto;grid-row:auto;column-gap:1rem;align-items:center;padding-bottom:.7rem}
+#rcaIn>label.f .fl{grid-column:1;grid-row:1;align-self:end}
+#rcaIn>label.f small{grid-column:1;grid-row:2}
+#rcaIn>label.f input{grid-column:2;grid-row:1 / span 2}
+@media (max-width:520px){#rcaIn>label.f{grid-template-columns:minmax(0,1fr) 120px}}
+label.f{display:block;font-size:.84rem;color:var(--mute)}
+label.f input,label.f select,select{display:block;width:100%;margin-top:3px;padding:.55rem .7rem;border:1px solid #cbbf a6;border:1px solid #cbbfa6;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
+input[type=range]{accent-color:var(--green);width:100%}
+input[type=checkbox]{accent-color:var(--green);width:1.15rem;height:1.15rem}
+td input{background:#fff;color:var(--ink);border:1px solid #cbbfa6;border-radius:6px}
+.badge{font-size:.7rem;border-radius:4px;padding:0 6px;margin-left:5px;border:1px solid currentColor;white-space:nowrap}
 .b-s{color:var(--good)}.b-a{color:var(--warn)}.b-d{color:var(--bad)}
-.note{background:var(--chip);border-left:4px solid var(--acc);padding:.6rem .8rem;border-radius:8px;font-size:.9rem;margin:.7rem 0}
+.note{background:var(--chip);border-left:4px solid var(--gold);padding:.7rem .9rem;border-radius:4px;font-size:.92rem;margin:.8rem 0}
 .note.warn{border-left-color:var(--warn)}.note.bad{border-left-color:var(--bad)}.note.ok{border-left-color:var(--good)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.7rem 0}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;background:#0e2030}
-.kpi b{display:block;font:800 1.3rem Fraunces,sans-serif}
-.kpi span{font-size:.75rem;color:var(--mute)}
-.bar{height:14px;border-radius:7px;background:var(--acc);min-width:2px}
-.barbg{background:#183247;border-radius:7px;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem;margin:.8rem 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;background:#faf6ec;border-top:4px solid var(--green)}
+.kpi:nth-child(even){border-top-color:var(--acc)}
+.kpi b{display:block;font:400 1.4rem var(--serif)}
+.kpi span{font-size:.78rem;color:var(--mute)}
+.bar{height:12px;border-radius:6px;background:var(--green);min-width:2px}
+.barbg{background:#ece4d1;border-radius:6px;width:100%}
 .wrow{display:grid;grid-template-columns:70px 1fr 52px;gap:.7rem;align-items:center;margin:.7rem 0}
 .wrow b{text-align:right}
-.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 1rem}
-.pills button,.tabs button{border-radius:999px;border:2px solid var(--cream);background:transparent;padding:.4rem 1.1rem}
-.pills button.on,.tabs button.on{background:var(--cream);color:#0b2236}
-.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
-.chk{display:flex;gap:.6rem;align-items:flex-start;padding:5px 0;font-size:.95rem}
+.rk{display:grid;grid-template-columns:50px 84px minmax(0,1fr) 48px;align-items:center;gap:.7rem;margin:.55rem 0}
+.ros{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 .9rem var(--serif);box-shadow:inset 0 0 0 4px rgba(255,255,255,.55)}
+.rk .rn{font-weight:600}
+.rk b{text-align:right;font:400 1.1rem var(--serif)}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 1.2rem}
+.pills button,.tabs button{border-radius:4px;border:2px solid var(--green);background:var(--card);padding:.4rem 1.1rem}
+.pills button.on,.tabs button.on{background:var(--green);color:var(--cream)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .9rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;padding:6px 0;font-size:.95rem}
 svg{color:var(--mute)}
 svg text{fill:var(--ink);font-size:11px}
 svg text.mute{fill:var(--mute)}
 [data-tip]{border-bottom:1px dotted var(--mute);cursor:help;position:relative}
-[data-tip]:hover::after,[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.5em;z-index:20;background:var(--cream);color:#0b2236;padding:6px 9px;border-radius:8px;width:250px;font-size:.78rem;line-height:1.35;font-weight:400}
-footer{border-top:1px solid #1b3447;margin-top:1rem;padding:2rem 1rem 3rem}
-footer .in{max-width:1180px;margin:0 auto;font-size:.9rem;color:var(--mute)}
-footer details{margin-top:.6rem}
+[data-tip]:hover::after,[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.5em;z-index:20;background:var(--green);color:var(--cream);padding:7px 10px;border-radius:6px;width:260px;font:400 .8rem/1.4 "Instrument Sans",sans-serif}
+.poles{height:12px;background:repeating-linear-gradient(90deg,var(--acc) 0 60px,var(--cream) 60px 120px,var(--blue) 120px 180px,var(--cream) 180px 240px);border-top:2px solid var(--green);border-bottom:2px solid var(--green)}
+footer{background:var(--green2);color:#cfe0d6;padding:2rem 1rem 3rem}
+footer .in{font-size:.9rem;display:flex;gap:.9rem;align-items:flex-start}
+footer .in>.ic{width:26px;height:26px;color:var(--gold);margin:0}
+footer .in>div>p:first-child{margin-top:0;line-height:1.6;padding-top:1px}
+footer a{color:var(--gold)}footer a:hover{color:#fff}
+footer details summary{color:#cfe0d6}
 footer li{margin:.15rem 0}
 ul{margin:.3rem 0 .8rem 1.1rem;padding:0}li{margin:.25rem 0}details summary{cursor:pointer;color:var(--mute);margin-top:.6rem}
+@media (max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr);gap:2rem}}
+@media (max-width:860px){.ladder .l2{margin-left:.8rem}.ladder .l3{margin-left:1.6rem}.ladder .l4{margin-left:2.4rem}}
+@media (max-width:520px){.kgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<header class="hero">
- <div class="hero-in">
-  <div>
-   <h1>Kanpur Saddlery: an export plan you can play with</h1>
-   <p>A working prototype of the six-step export business model from Session 8. Change any number in the steps below and the export plan updates.</p>
-   <p class="src">Market data: ITC Trade Map (HS 420100, 2025), MacMap and the UK Trade Tariff. Costs, prices and scores marked "assumed" are classroom estimates.</p>
-   <p style="margin-top:1rem"><label style="font-weight:600">Ship to <select id="market" style="width:auto;display:inline-block;margin:0 .5rem 0 .3rem;padding:.4rem .7rem;border-radius:999px;border:2px solid var(--cream);background:#0e2030;color:var(--ink)"></select></label><button id="resetBtn">Reset to base case</button> <button id="copyBtn">Copy summary</button> <small id="copyMsg"></small></p>
-   <textarea id="copyBox" rows="6" style="display:none;width:100%;margin-top:.5rem;background:#091620;color:var(--ink);border:1px solid var(--line);border-radius:10px"></textarea>
-  </div>
-  <div class="sumcard" aria-live="polite">
-   <div class="k">Export plan &middot; year 1</div>
-   <h2 id="heroProd">Leather bridle with reins</h2>
-   <div class="sub">HS 420100 &middot; India line 42010000 &middot; hand-stitched in Kanpur</div>
-   <div class="seal">KANPUR<br>CLUSTER<br>HS 4201</div>
-   <div class="tiles" id="sumRows"></div>
-  </div>
- </div>
-</header>
 
-<nav class="steps" aria-label="Steps"><div class="navin">
- <a href="#product" data-tab="product"><i>1</i>Product &amp; code</a>
- <a href="#edge" data-tab="edge"><i>2</i>Prove the edge</a>
- <a href="#markets" data-tab="markets"><i>3</i>Pick the market</a>
- <a href="#volume" data-tab="volume"><i>4</i>How much</a>
- <a href="#money" data-tab="money"><i>5</i>Money &amp; risk</a>
- <a href="#access" data-tab="access"><i>6</i>Can we get in?</a>
- <span id="miniBar"></span>
-</div></nav>
+
+<div class="app">
+<aside><div class="brand"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21C2 16 3 7 8 4.5C10 3.5 14 3.5 16 4.5C21 7 22 16 17 21"/><path d="M10 21C7 17 7 10 10 8C11 7.5 13 7.5 14 8C17 10 17 17 14 21"/></svg><div><b>Kanpur Saddlery</b><small>HS 420100 &middot; India</small></div></div><nav id="nav" aria-label="Steps"><a href="#home" data-tab="home"><i>&#9873;</i>Overview</a><a href="#product" data-tab="product"><i>1</i>Product and code</a><a href="#edge" data-tab="edge"><i>2</i>Prove the edge</a><a href="#markets" data-tab="markets"><i>3</i>Pick the market</a><a href="#volume" data-tab="volume"><i>4</i>How much</a><a href="#money" data-tab="money"><i>5</i>Money and risk</a><a href="#access" data-tab="access"><i>6</i>Can we get in</a><a href="#sources" data-tab="sources"><i>&#8595;</i>Data and sources</a></nav><div class="sidefoot">Trade data: 2025, ITC Trade Map. Check every tariff and price before quoting a buyer.</div><div class="byline">Built by<br><b>Priyavarthan N</b><br>DM272065</div></aside>
+<div class="main">
+<div class="top"><div class="kpis" id="kpis"></div><div class="mrow"><span class="flt">Ship to</span><div class="row" id="mkbar"></div><span class="sp"></span><button class="ghost" id="resetBtn">Reset all</button></div></div>
+
 
 <main class="layout">
+<section class="step on" data-tab="home" id="s0">
+ <div class="sh"><div class="num">&#9873;</div><div><h2>Stitched in Kanpur, ridden in <span id="heroWhere">Britain</span></h2><p>A working Year 1 export plan for hand-stitched leather bridles. Change any number in the six steps on the left and the whole plan recalculates.</p></div></div>
+ <div class="cols">
+  <div class="stack">
+   <div class="card"><p class="prod"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 6 9 7 14L8.5 19M12 3C17 3 18 9 17 14L15.5 19M7.3 15H16.7M8.5 6.5H15.5"/><circle cx="8.5" cy="20.2" r="1.5"/><circle cx="15.5" cy="20.2" r="1.5"/></svg><b id="heroProd">Leather bridle with reins</b><span>HS 420100 &middot; India line 42010000 &middot; 250+ units in the Kanpur cluster</span></p><div aria-live="polite"><p class="verd" id="verdict"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.5"/><path d="M9 14L7 22L10 20L11 22M15 14L17 22L14 20L13 22"/></svg><span><b id="verdT">Workable</b><span id="verdS"></span></span></p></div><p class="src">Market data: ITC Trade Map (HS 420100, 2025), MacMap and official tariff sites. Costs, prices and scores marked "assumed" are our own estimates.</p></div>
+   <div class="card"><h3>Market ranking</h3><p class="mute" style="margin:.1rem 0 .6rem;font-size:.88rem">With your current weights</p><div id="homerank"></div></div>
+  </div>
+  <div class="card"><div class="ph"><h3 style="margin:0">Year 1 at a glance</h3><span id="panelMk">Shipping to UK</span></div><div class="kgrid" id="sumRows" aria-live="polite"></div></div>
+ </div>
+ <div class="card"><h3>Walk the plan</h3><div class="stepcards three"><a class="stepcard" href="#product"><i>1</i><span><b>Product and code</b><small>What exactly is being sold, and under which line.</small></span></a><a class="stepcard" href="#edge"><i>2</i><span><b>Prove the edge</b><small>RCA, price and rivals.</small></span></a><a class="stepcard" href="#markets"><i>3</i><span><b>Pick the market</b><small>Score five markets with your weights.</small></span></a><a class="stepcard" href="#volume"><i>4</i><span><b>How much</b><small>Capacity against what the market can absorb.</small></span></a><a class="stepcard" href="#money"><i>5</i><span><b>Money and risk</b><small>Break-even, stress tests and sensitivity.</small></span></a><a class="stepcard" href="#access"><i>6</i><span><b>Can we get in</b><small>Tariffs, rules and the checklist.</small></span></a></div></div>
+ <div class="insights" id="ins0"></div>
+</section>
 
-<section class="step on" data-tab="product" id="s1">
- <h2>Step 1 &middot; Find the product's address</h2>
+<section class="step" data-tab="product" id="s1">
+ <div class="sh"><div class="num">1</div><div><h2>Find the product's address</h2><p>What exactly is being sold, and under which line it clears customs.</p></div></div>
  <div class="cols">
   <div class="card ladder">
    <div class="lv"><b>42</b> Articles of leather, saddlery and harness &middot; chapter</div>
@@ -147,91 +221,213 @@ ul{margin:.3rem 0 .8rem 1.1rem;padding:0}li{margin:.25rem 0}details summary{curs
    <p class="mute" style="font-size:.9rem">Not included: saddles with a tree, whips and spurs, which sit in other headings.</p>
   </div>
  </div>
- <div class="note">Rule from Session 1: after six digits the world stops sharing a language. The code decides the tariff, the rules, and which statistic your shipment is counted in.</div>
+ <div class="note">Rule: after six digits the world stops sharing a language. The code decides the tariff, the rules, and which statistic your shipment is counted in.</div>
+<div class="insights" id="ins1"></div>
 </section>
 
 <section class="step" data-tab="edge" id="s2">
- <h2>Step 2 &middot; Do we have an edge?</h2>
- <div class="cols">
+ <div class="sh"><div class="num">2</div><div><h2>Do we have an edge?</h2><p>Share, RCA, price and who India resembles most.</p></div></div>
+ <div class="split">
   <div class="card">
-   <h3><span data-tip="Balassa index: the product's share of India's exports divided by its share of world exports. Above 4 is strong on the class scale (Hinloopen and van Marrewijk).">Revealed comparative advantage</span></h3>
+   <h3 style="margin-top:0"><span data-tip="Balassa index: the product's share of India's exports divided by its share of world exports. Above 4 is strong on the class scale (Hinloopen and van Marrewijk).">Revealed comparative advantage</span></h3>
    <div class="grid" id="rcaIn"></div>
    <div class="kpis" id="rcaOut"></div>
    <div id="rcaNote"></div>
   </div>
-  <div class="card g" id="edgeCard"></div>
+  <div class="stack">
+   <div class="card" id="edgeTests"></div>
+   <div class="note warn" style="margin:0"><b>Niche warning:</b> saddlery is 8.2% of India's chapter-42 exports but only 3.2% of EU chapter-42 imports. India already supplies more of this line than the EU mix needs, so growth comes from taking share from rivals.</div>
+   <div class="note" style="margin:0"><b>RCA traps:</b> hubs look like makers (the Netherlands is excluded as a rival), and RCA is a national average, not our factory's cost or quality.</div>
+  </div>
  </div>
- <div class="card">
-  <h3>Price positioning (unit value, USD per tonne, importer-reported, 2025)</h3>
-  <div class="wrap"><table id="priceTbl"></table></div>
+ <div class="split">
+  <div class="card">
+   <h3 style="margin-top:0">Price positioning by market (USD per tonne, importer-reported, 2025)</h3>
+   <div class="pc" id="priceBars"></div>
+   <div class="wrap"><table id="priceTbl"></table></div>
+  </div>
+  <div class="stack">
+   <div class="card">
+    <h3 style="margin-top:0">India's unit value against the world average (USD per tonne)</h3>
+    <div id="uvChart"></div>
+   </div>
+   <div class="card g" id="edgeCard"></div>
+  </div>
  </div>
  <div class="card">
   <h3>Rivals (<span data-tip="Export Similarity Index (Finger-Kreinin): sum over destinations of the smaller share of India and the rival. Higher means we chase the same buyers.">export similarity</span>)</h3>
   <div class="wrap"><table id="esiTbl"></table></div>
-  <div class="note warn"><b>Niche warning (Session 4):</b> saddlery is 8.2% of India's chapter-42 exports but only 3.2% of EU chapter-42 imports. India already supplies more of this line than the EU mix needs, so growth comes from taking share from rivals.</div>
-  <div class="note"><b>RCA traps (Session 5):</b> hubs look like makers (the Netherlands is excluded as a rival), and RCA is a national average, not our factory's cost or quality.</div>
  </div>
+ <div class="insights" id="ins2"></div>
 </section>
 
 <section class="step" data-tab="markets" id="s3">
- <h2>Step 3 &middot; Score the markets</h2>
+ <div class="sh"><div class="num">3</div><div><h2>Score the markets</h2><p>Click a market anywhere. Move the weights and watch the ranking change.</p></div></div>
  <p class="mute">Scores follow the evidence: size, growth and price from Trade Map, access from MacMap and the UK Trade Tariff, route from freight lanes and 2026 rates. Your weights decide the winner.</p>
  <div class="pills" id="presets"></div>
  <div class="cols">
   <div class="card"><h3>Your weights</h3><div id="wIn"></div>
    <label class="f" style="margin-top:.6rem"><input type="checkbox" id="gspOk" checked style="display:inline-block;width:auto;vertical-align:middle"> EU GSP 0% for India verified (EU Access2Markets, 2026 to 2028 list: leather is not excluded). Lifts Germany and France Access from 3 to 4. Untick to see the score without it.</label>
   </div>
-  <div class="card"><h3>Result with your weights</h3><div id="rank"></div><p class="mute" style="font-size:.85rem">Weights are rescaled to add up to 100%.</p></div>
+  <div class="card"><h3>The placings with your weights</h3><div id="rank"></div><p class="mute" style="font-size:.85rem">Weights are rescaled to add up to 100%.</p></div>
  </div>
+ <div class="card"><h3>Where each score comes from</h3><p class="mute" style="margin:.1rem 0 .6rem;font-size:.88rem">Each bar adds up to the weighted score. Wider slices mean that criterion carries more of the total.</p><div id="scoreBars"></div></div>
  <div class="card"><h3>The evidence behind the scores (edit any score from 1 to 5)</h3><div class="wrap"><table id="scoreTbl"></table></div></div>
  <div class="card"><h3>Does the winner change when priorities change?</h3><div class="wrap"><table id="robTbl"></table></div><div id="robNote"></div></div>
  <div class="card"><h3>Choose your market</h3><p class="mute" style="margin:.2rem 0">The market is chosen in the header at the top. Changing it updates every tab.</p><div id="leaderNote"></div></div>
+<div class="insights" id="ins3"></div>
 </section>
 
 <section class="step" data-tab="volume" id="s4">
- <h2>Step 4 &middot; How much can we sell?</h2>
- <div class="cols">
-  <div class="card"><h3>Bottom-up: what the factory can make</h3><div class="grid" id="volIn"></div><div class="kpis" id="volOut"></div><div id="msmeBox"></div></div>
+ <div class="sh"><div class="num">4</div><div><h2>How much can we sell?</h2><p>Build volume from capacity, then test it against the size of the market.</p></div></div>
+ <div class="cols3">
+  <div class="card"><h3>Bottom-up: what the factory can make</h3><div class="grid" id="volIn"></div><div class="kpis" id="volOut"></div></div>
   <div class="card"><h3>Top-down: what the market can absorb</h3><div class="kpis" id="topOut"></div><div id="bandNote"></div></div>
+  <div class="card"><h3>Size class: do we keep MSME benefits?</h3><div id="msmeBox"></div></div>
+ </div>
+ <div class="cols">
+  <div class="card"><h3>Capacity, plan and break-even</h3><div id="volBars"></div></div>
+  <div class="card"><h3>Our share of India's flow</h3><div id="shareGauge"></div></div>
  </div>
  <div class="card"><h3>Doubt the data: mirror statistics, 2025 (USD million)</h3><div class="wrap"><table id="mirrorTbl"></table></div>
-  <div class="note"><b>Default rule (Session 1):</b> use the importer's number and state the confidence. India reports $31.4m to the Netherlands, a doorway market (the Rotterdam effect), so part of the German and French gap is probably re-routed Dutch cargo. This is the leading suspect, not proven.</div>
+  <div class="note"><b>Default rule:</b> use the importer's number and state the confidence. India reports $31.4m to the Netherlands, a doorway market (the Rotterdam effect), so part of the German and French gap is probably re-routed Dutch cargo. This is the leading suspect, not proven.</div>
  </div>
+<div class="insights" id="ins4"></div>
 </section>
 
 <section class="step" data-tab="money" id="s5">
- <h2>Step 5 &middot; Money and risk</h2>
+ <div class="sh"><div class="num">5</div><div><h2>Money and risk</h2><p>Unit economics, break-even and what happens when things go wrong.</p></div></div>
  <div id="warnBox"></div>
- <div class="cols">
-  <div class="card"><h3>Price and unit cost (Rs per bridle)</h3><div class="grid" id="costIn"></div></div>
-  <div class="card"><h3>Fixed costs per year (Rs lakh)</h3><div class="grid" id="fixIn"></div></div>
+ <div class="split">
+  <div class="stack"><div class="card inputs"><h3 style="margin-top:0">Inputs: price and unit cost (Rs per bridle)</h3><div class="grid" id="costIn"></div><h3>Fixed costs per year (Rs lakh)</h3><div class="grid" id="fixIn"></div><h3>Stress and upside assumptions</h3><div class="grid" id="stIn"></div></div>
+  <div class="card"><h3 style="margin-top:0">Where the price goes (Rs per bridle)</h3><div id="wfChart"></div></div>
  </div>
- <div class="card"><div class="kpis" id="moneyOut"></div><h3>Break-even chart</h3><div id="beChart"></div></div>
- <div class="card"><h3>Stress tests and upside</h3><div class="grid" id="stIn"></div><div class="wrap" style="margin-top:.8rem"><table id="stTbl"></table></div><div id="stChart"></div></div>
- <div class="cols">
-  <div class="card"><h3>Sensitivity: profit (Rs lakh) by FOB price and units</h3><div class="wrap"><table class="hm" id="sensTbl"></table></div></div>
-  <div class="card"><h3>What moves profit most (each driver 10% worse)</h3><div class="wrap"><table id="tornTbl"></table></div></div>
+  <div class="stack">
+   <div class="card"><h3 style="margin-top:0">Results: unit economics and break-even</h3><div class="kpis" id="moneyOut"></div><div id="beChart"></div></div>
+   <div class="card"><h3 style="margin-top:0">Stress results: profit by scenario</h3><div class="wrap"><table id="stTbl"></table></div><div id="stChart"></div></div>
+  <div class="card"><h3 style="margin-top:0">What moves profit most (each driver 10% worse)</h3><div class="wrap"><table id="tornTbl"></table></div></div>
+  </div>
  </div>
+ <div class="card"><h3>Sensitivity: profit (Rs lakh) by FOB price and units</h3><div class="wrap"><table class="hm" id="sensTbl"></table></div></div>
+<div class="insights" id="ins5"></div>
 </section>
 
 <section class="step" data-tab="access" id="s6">
- <h2>Step 6 &middot; Can we get in?</h2>
- <div class="cols">
-  <div class="card"><div class="tabs" id="accTabs"></div><div id="accTbl"></div></div>
+ <div class="sh"><div class="num">6</div><div><h2>Can we get in?</h2><p>Tariffs, rules, pros and cons, and the readiness checklist.</p></div><div class="accbar" id="accTabs"></div></div>
+  <div class="insights" id="ins6"></div>
+ <div class="cols3 acc3">
+  <div class="matrix">
+   <div class="card" id="acc1"></div>
+   <div class="card" id="acc2"><h3 style="margin-top:0">Duty on bridles: India vs other suppliers</h3><div id="dutyChart"></div></div>
+   <div class="card" id="acc3"></div>
+   <div class="card" id="acc4"></div>
+  </div>
+  <div class="card pc3" id="accC2"></div>
   <div class="card"><h3>Readiness checklist</h3><div id="chkBox"></div></div>
  </div>
 </section>
 
+<section class="step" data-tab="sources" id="s7">
+ <div class="sh"><div class="num">&#8595;</div><div><h2>Data and sources</h2><p>Where the numbers come from and what is assumed.</p></div></div>
+ <div class="card"><h3>Sources</h3><p>ITC Trade Map (HS 420100, 2025), MacMap, UK Trade Tariff, USITC HTS, Japan Customs, EU Access2Markets, Council for Leather Exports, MSC freight notices, WageIndicator. Verify every tariff and price with the official tariff sites before quoting a buyer. Importer-reported data is the default over exporter-reported data.</p><ul id="srcList"></ul>
+ <p class="mute">Costs, FX, output per worker, hardware, packing, stand build, travel, staff and overhead are assumptions. The SVHC test price is from 2013.</p></div>
+</section>
 </main>
 
-<footer><div class="in">
- <p>Sources: ITC Trade Map (HS 420100, 2025), MacMap, UK Trade Tariff, Council for Leather Exports, MSC freight notices, WageIndicator. Classroom tool: verify every tariff and price before quoting a buyer. Importer-reported data is the default over exporter-reported data.</p>
- <details><summary>Source links and caveats</summary>
-  <ul id="srcList"></ul>
-  <p>Costs, FX, output per worker, hardware, packing, stand build, travel, staff and overhead are assumptions. The SVHC test price is from 2013.</p>
- </details>
-</div></footer>
+</div></div>
 
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--green2);color:var(--cream);position:sticky;top:0;height:100vh;padding:20px 14px;overflow:auto;display:flex;flex-direction:column}
+.byline{margin-top:auto;padding-top:1rem;font-size:.76rem;line-height:1.5;color:#a9c3b6;border-top:1px solid #2f5a49}
+.byline b{color:var(--cream);font-weight:600}
+.sidefoot{margin-bottom:1rem}
+.brand{display:flex;gap:.7rem;align-items:center;margin-bottom:1.6rem}.brand .ic{width:30px;height:30px;color:var(--gold)}.brand b{display:block;line-height:1.2}.brand small{color:#a9c3b6;font-size:.78rem}
+#nav{display:flex;flex-direction:column;gap:4px;position:relative}
+#nav:before{content:"";position:absolute;left:23px;top:18px;bottom:18px;border-left:3px dashed #5f8f78;opacity:.8}
+#nav a{display:flex;gap:.7rem;align-items:center;padding:.45rem .5rem;border-radius:10px;color:#b9d0c4;text-decoration:none;font-size:.92rem;position:relative}
+#nav a i{width:30px;height:30px;flex:none;border-radius:50%;background:var(--green2);border:2px solid #5f8f78;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}
+#nav a:hover{background:#174a38;color:#fff}
+#nav a.on{background:#1c5642;color:#fff}#nav a.on i{background:var(--gold);border-color:#f3dba5;color:var(--ink)}
+.sidefoot{margin-top:1.4rem;font-size:.76rem;color:#a9c3b6;border-top:1px solid #2f5a49;padding-top:.9rem}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:30;background:var(--green);border-bottom:3px solid var(--acc);padding:.7rem 1.4rem .7rem}
+.top .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin:0}
+.top .k{background:var(--green2);border:1px solid #2f5a49;border-left:3px solid var(--gold);border-radius:8px;padding:.35rem .6rem;transition:border-color .5s,box-shadow .5s;min-width:0}
+.top .k label{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:#a9c3b6;font-weight:600}
+.top .k b{display:block;font:400 1.15rem var(--serif);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.top .k em{display:block;font-style:normal;font-size:.7rem;color:#a9c3b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1em}
+.top .k.flash{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,194,122,.35)}
+.top .k b.up{color:#7fd6a4}.top .k b.dn{color:#ff9a8f}
+.mrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.55rem}
+.mrow .flt{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:#a9c3b6;font-weight:600}
+.mrow .sp{flex:1}
+.mk{border:1px solid #4a7c66;background:transparent;color:#cfe0d6;border-radius:99px;padding:.15rem .9rem;min-height:32px;font-weight:600}
+.mk:hover{background:#1c5642}.mk.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ghost{background:none;border:0;color:#cfe0d6;text-decoration:underline;min-height:32px;padding:0 .4rem;font-weight:500}.ghost:hover{background:none;color:#fff}
+#copyMsg{color:var(--gold)}
+#copyBox{display:none;width:100%;margin-top:.6rem;background:var(--cream);color:var(--ink);border:0;border-radius:6px;padding:.6rem;font:inherit;font-size:.9rem}
+.layout{max-width:1180px;margin:0 auto;padding:1.6rem 1.4rem 2rem}
+.hero{border-radius:18px;padding:2rem 2rem 2.2rem;margin-bottom:1.4rem}
+.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem}
+.hero h1{font-size:clamp(2rem,3.6vw,3rem)}
+.hero .kgrid{grid-template-columns:minmax(0,1fr)}
+.sh{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.3rem}
+.sh .num{flex:none;width:46px;height:46px;border-radius:50% 6px 50% 50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:400 1.3rem var(--serif)}
+.sh h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:0}.sh p{margin:.2rem 0 0;color:var(--mute)}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.4rem 0 1rem}
+.ins{border-radius:14px;padding:.9rem 1.1rem;border:1px solid;font-size:.92rem}
+.ins h4{font:700 .7rem var(--sans,inherit);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .35rem;color:inherit}
+.ins.a{background:#e6f0e8;border-color:#bcd3c4;color:#14281f}.ins.a h4{color:var(--good)}
+.ins.b{background:#fbf1dc;border-color:#ecd49a;color:#14281f}.ins.b h4{color:var(--warn)}
+.ins.c{background:var(--green);border-color:var(--green);color:#e8f1ec}.ins.c h4{color:var(--gold)}
+.stepcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.stepcard{display:flex;gap:.6rem;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;background:#faf6ec;transition:transform .2s,border-color .2s}
+.stepcard:hover{transform:translateY(-3px);border-color:var(--green)}
+.stepcard i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}
+.stepcard b{display:block;font-size:.92rem}.stepcard small{color:var(--mute);font-size:.78rem;line-height:1.3;display:block}
+section.step.on{animation:rise .4s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+footer{background:transparent;color:var(--mute);border-top:1px solid var(--line);padding:1.2rem 1.4rem;margin:0}
+footer .in{display:block}
+.kpi.t{} 
+@media (max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.app{display:block}aside{position:static;height:auto;padding:.7rem}.brand{margin-bottom:.6rem}#nav{flex-direction:row;overflow-x:auto}#nav:before,.sidefoot{display:none}#nav a{white-space:nowrap}.top{position:static;padding:.6rem .8rem}.top .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.top .k em{display:none}.layout{padding:1rem .8rem 1.4rem}.insights,.stepcards{grid-template-columns:minmax(0,1fr)}.hero{padding:1.4rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){.top .k{transition:none}}
+</style>
+<style>
+.stack{display:flex;flex-direction:column;gap:1.4rem;min-width:0}
+.stack .card{margin-bottom:0}
+.prod{color:var(--mute);border-color:var(--line);margin:0 0 1rem}.prod b{color:var(--ink)}.prod .ic{color:var(--green)}
+.src{font-size:.82rem;color:var(--mute);margin:.9rem 0 0}
+.verd{margin:0;background:var(--chip)}
+.cols .kgrid{grid-template-columns:minmax(0,1fr)}
+.stepcards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.stepcards.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.accbar{margin-left:auto;align-self:center;display:flex;gap:.4rem;flex-wrap:wrap}
+.accbar .mk{border:1.5px solid var(--green);background:var(--card);color:var(--ink)}
+.accbar .mk:hover{background:#e9e1cd}
+.accbar .mk.on{background:var(--gold);color:var(--ink);border-color:var(--green)}
+.acc3{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.acc3>.card:last-child{grid-column:1 / -1}
+.acc3>.card:last-child #chkBox{columns:2;column-gap:2rem}
+.acc3>.card:last-child .chk{break-inside:avoid}
+.acc3>.card:last-child #chkBox>p{column-span:all;margin-top:0}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-content:start}
+.matrix .card{margin-bottom:0}
+.matrix .card h3{font-size:1.1rem}
+@media (max-width:1100px){.acc3{grid-template-columns:minmax(0,1fr)}.acc3>.card:last-child #chkBox{columns:1}}
+@media (max-width:640px){.matrix{grid-template-columns:minmax(0,1fr)}.accbar{margin-left:0}}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:1.4rem 0 .4rem;padding-top:1rem;border-top:1px solid var(--line)}
+.pager a{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1.5px solid var(--green);background:var(--card);border-radius:12px;padding:.55rem 1rem;min-width:190px;transition:background .2s,transform .2s}
+.pager a:hover{background:var(--green);color:var(--cream);transform:translateY(-2px)}
+.pager a small{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.pager a:hover small{color:var(--gold)}
+.pager a b{font:400 1.05rem var(--serif)}
+.pager .nx{margin-left:auto;text-align:right}
+</style>
 <script>
 
 "use strict";
@@ -248,11 +444,11 @@ const BASE_SCORES={USA:[5,1,1,1,2],Germany:[4,3,4,3,3],UK:[3,2,4,5,3],France:[2,
 const CRIT=['Size','Growth','Price','Access','Route'];
 const WSETS={'Your weights':null,'Base (25/20/20/20/15)':[25,20,20,20,15],'Growth-seeker':[15,35,15,20,15],'Risk-averse':[15,10,15,30,30],'Size-seeker':[40,15,15,15,15]};
 const ACCESS={
- USA:{name:"United States",tariff:"2.8% for India (MFN, no preference). China pays the same plus Section 301 duties.",ntmL:["Fumigation or heat treatment of wooden packing (A510, A530)", "Prohibition-type controls on some materials (E320); check the leather and species declaration", "US importer of record and ISF filing before the vessel loads", "Section 301 forced-labour duties from 24 July 2026 apply to all three suppliers; the rate is not visible, so it is not quoted"],risk:"No tariff preference, the longest and costliest sea lane (about $8,000 per 20ft in 2026), and extra duties whose rate is unknown.",rows:[['MFN duty','2.8%'],['India preference','None'],['China','2.8% plus China-specific Section 301 duties (since 24/09/2018)'],['Cambodia','0% (GSP)'],['Extra','Section 301 Forced Labor Import Duties from 24/07/2026 apply to all three; rate not visible, so not quoted']],ntm:'5 NTMs: A510 cold or heat treatment, A530 fumigation (x3), E320 prohibition. 2018 data, general to all goods.',status:'MacMap, line 42010060',route:'Longest and costliest sea lane. India to US East Coast was about $8,000 per 20ft in 2026.',extra:['US importer of record and customs broker (ISF filing)','Fumigation and heat treatment of wooden packing']},
- Germany:{name:"Germany (EU)",tariff:"0% for India under EU GSP (MFN rate 2.7%). Needs a REX origin statement.",ntmL:["REACH-linked chemical limits, e.g. formaldehyde above 0.080 mg/m3 and PFHxA (B220)", "CITES checks if any exotic leather is used (E123)", "Other EU measures in MacMap: B310, E320, E321, J100 (7 NTMs in total)", "REX registration and origin statement to claim the GSP rate"],risk:"GSP paperwork: a missing REX statement means the buyer pays 2.7%. Demand data is also less certain, because part of the German import gap is probably Dutch re-routed cargo.",rows:[['MFN duty','2.7%'],['India preference','0% under EU GSP (verified on EU Access2Markets, Dec 2025)'],['China','2.7%, no preference'],['Cambodia','2.7% as MacMap shows (no preference)'],['Trade remedies','None']],ntm:'7 NTMs: B220 REACH-linked chemical limits (e.g. formaldehyde above 0.080 mg/m3, PFHxA), B310, C100 and E123 (CITES Annex A related), E320, E321, J100.',status:'MacMap, line 4201000090. India GSP verified: the 2026 to 2028 EU excluded-section list for India does not include leather (S-8b, chapters 42 and 43). Needs a REX origin statement.',route:'Sea via Hamburg or Rotterdam. Europe rates tripled between March and July 2026.',extra:['GSP origin statement (REX registration)','Check CITES status of any exotic leather']},
- UK:{name:"United Kingdom",tariff:"0% for India (India–UK CETA in force since 15 July 2026). Third-country rate is 2%.",ntmL:["Proof of origin (origin declaration) kept for the 0% rate; the UK importer claims it", "No cat or dog fur (S.I. 2009/1056) and no seal products", "Check the Conditions page of the UK Trade Tariff for line 4201000090", "Import VAT of 20% is paid by the buyer, not by us"],risk:"Europe sea-freight swings (rates tripled between March and July 2026) and origin paperwork: without proof of origin the buyer pays 2%.",rows:[['MFN duty (third country)','2.00%'],['India preference','0.00%, legal base 2026 No. 36, proof of origin required'],['China','2%, no preference shown'],['Import VAT','20%'],['Import controls','Cat and dog fur (S.I. 2009/1056), seal products']],ntm:'No NTM data in MacMap. Official UK Trade Tariff used instead.',status:'Verified on UK Trade Tariff, line 4201000090',route:'Sea via Felixstowe or London Gateway. Same Europe rate swings as Germany.',extra:['Proof of origin kept for the UK 0% rate','Check the Conditions page on the UK Trade Tariff']},
- France:{name:"France (EU)",tariff:"0% for India under EU GSP (MFN rate 2.7%). Needs a REX origin statement.",ntmL:["Same EU measures as Germany: REACH-linked chemical limits (B220)", "CITES checks for exotic leather", "REX registration and origin statement to claim the GSP rate"],risk:"Small market for India (flow $8.1m) and a big data gap: France reports $18.5m of imports from India. Morocco, a nearby rival, holds 10.3% share.",rows:[['MFN duty','2.7%'],['India preference','0% under EU GSP (verified on EU Access2Markets, Dec 2025)'],['China','2.7%, no preference'],['Cambodia','2.7% as MacMap shows'],['Trade remedies','None']],ntm:'Same EU NTM set as Germany (B220 REACH-linked limits, CITES-related items).',status:'MacMap, line 4201000090',route:'Sea via Le Havre or Antwerp. Morocco is a nearby rival (10.3% share).',extra:['GSP origin statement (REX registration)']},
- Japan:{name:"Japan",tariff:"0% for India (preferential tariff). MFN rate is 5.3%.",ntmL:["No NTM data in MacMap for this line", "Japanese importer relationship and sample approval before any order"],risk:"India shipped only 15 tonnes to Japan in 2025, so there is no proven channel. A long voyage and a high-price, high-quality buyer.",rows:[['MFN duty','5.3%'],['India preference','0% (preferential tariff for India)'],['China','5.3%, no preference'],['Trade remedies','None']],ntm:'No NTM data in MacMap.',status:'MacMap, line 420100000',route:'No Suez detour, long sea voyage. India shipped only 15 tonnes in 2025 at $51,933 per tonne.',extra:['Japanese importer relationship and sample approval']}
+ USA:{name:"United States",chk:"USITC Harmonized Tariff Schedule, 4201.00.60: general rate 2.8%",pros:["Biggest import market ($513m) and India already supplies 11%", "Price headroom: India's unit value is well under China's", "Simple rate: 2.8% for everyone, no origin proof needed"],cons:["No preference for India; Cambodia pays 0% under GSP", "Longest, costliest sea lane", "Forced-labour duties from 24 July 2026 add cost, and the rate is unknown", "Imports fell 11% over five years"],verdict:"Later. Big prize, but we would compete with no tariff edge.",tariff:"2.8% for India (MFN, no preference). China pays the same plus Section 301 duties.",ntmL:["Fumigation or heat treatment of wooden packing (A510, A530)", "Prohibition-type controls on some materials (E320); check the leather and species declaration", "US importer of record and ISF filing before the vessel loads", "Section 301 forced-labour duties from 24 July 2026 apply to all three suppliers; the rate is not visible, so it is not quoted"],risk:"No tariff preference, the longest and costliest sea lane (about $8,000 per 20ft in 2026), and extra duties whose rate is unknown.",rows:[['MFN duty','2.8%'],['India preference','None'],['China','2.8% plus China-specific Section 301 duties (since 24/09/2018)'],['Cambodia','0% (GSP)'],['Trade remedies','Section 301 Forced Labor Import Duties from 24/07/2026 apply to all three; rate not visible, so not quoted']],ntm:'5 NTMs: A510 cold or heat treatment, A530 fumigation (x3), E320 prohibition. 2018 data, general to all goods.',status:'USITC HTS 4201.00.60 and MacMap',route:'Longest and costliest sea lane. India to US East Coast was about $8,000 per 20ft in 2026.',extra:['US importer of record and customs broker (ISF filing)','Fumigation and heat treatment of wooden packing']},
+ Germany:{name:"Germany (EU)",chk:"EU Access2Markets (GSP) and MacMap, CN 4201 00 00",pros:["Second biggest market ($266m) and a large buyer base", "0% under EU GSP, so we match Cambodia", "Premium buyers: Germany itself sells at $28,659 per tonne"],cons:["Needs REX registration and origin statements", "Strict chemical rules (REACH-linked limits)", "India's flow is partly Dutch re-routed cargo, so the true demand is uncertain", "Germany is also a premium rival"],verdict:"Second wave. Attractive once REX and lab reports are in place.",tariff:"0% for India under EU GSP (MFN rate 2.7%). Needs a REX origin statement.",ntmL:["REACH-linked chemical limits, e.g. formaldehyde above 0.080 mg/m3 and PFHxA (B220)", "CITES checks if any exotic leather is used (E123)", "Other EU measures in MacMap: B310, E320, E321, J100 (7 NTMs in total)", "REX registration and origin statement to claim the GSP rate"],risk:"GSP paperwork: a missing REX statement means the buyer pays 2.7%. Demand data is also less certain, because part of the German import gap is probably Dutch re-routed cargo.",rows:[['MFN duty','2.7%'],['India preference','0% under EU GSP (verified on EU Access2Markets, Dec 2025)'],['China','2.7%, no preference'],['Cambodia','2.7% as MacMap shows (no preference)'],['Trade remedies','None']],ntm:'7 NTMs: B220 REACH-linked chemical limits (e.g. formaldehyde above 0.080 mg/m3, PFHxA), B310, C100 and E123 (CITES Annex A related), E320, E321, J100.',status:'MacMap and EU Access2Markets, line 4201000090. India GSP checked: the 2026 to 2028 EU excluded-section list for India does not include leather (S-8b, chapters 42 and 43). Needs a REX origin statement.',route:'Sea via Hamburg or Rotterdam. Europe rates tripled between March and July 2026.',extra:['GSP origin statement (REX registration)','Check CITES status of any exotic leather']},
+ UK:{name:"United Kingdom",chk:"UK Trade Tariff, commodity 4201000090",pros:["0% under CETA, which is legally in force from 15 July 2026", "Cleanest data: India's and the UK's figures match", "Highest India share of the five markets (21.9%)", "Short, simple route via Felixstowe or London Gateway"],cons:["The 2% edge over China is small, and Cambodia pays 0% too", "Europe freight swings (rates tripled Mar to Jul 2026)", "Proof of origin needed or the buyer pays 2%", "Market is mid-sized ($143m)"],verdict:"Go first. Lowest risk, clean data, fast to test.",tariff:"0% for India (India–UK CETA in force since 15 July 2026). Third-country rate is 2%.",ntmL:["Proof of origin (origin declaration) kept for the 0% rate; the UK importer claims it", "No cat or dog fur (S.I. 2009/1056) and no seal products", "Check the Conditions page of the UK Trade Tariff for line 4201000090", "Import VAT of 20% is paid by the buyer, not by us"],risk:"Europe sea-freight swings (rates tripled between March and July 2026) and origin paperwork: without proof of origin the buyer pays 2%.",rows:[['MFN duty (third country)','2.00%'],['India preference','0.00%, legal base 2026 No. 36, proof of origin required'],['China','2%, no preference shown'],['Trade remedies','None noted in our data; confirm on the UK Trade Tariff'],['Import VAT','20%'],['Import controls','Cat and dog fur (S.I. 2009/1056), seal products']],ntm:'No NTM data in MacMap. Official UK Trade Tariff used instead.',status:'',route:'Sea via Felixstowe or London Gateway. Same Europe rate swings as Germany.',extra:[]},
+ France:{name:"France (EU)",chk:"EU Access2Markets (GSP) and MacMap, CN 4201 00 00",pros:["0% under EU GSP, same as Germany", "Mid-sized market ($105m) with a stable import base", "Shares the EU paperwork once built for Germany"],cons:["India's flow is small ($8.1m) and the mirror gap is big", "Morocco is a close rival (10.3% share)", "REX and REACH work needed, as in Germany"],verdict:"Follow Germany. Reuse the same EU paperwork.",tariff:"0% for India under EU GSP (MFN rate 2.7%). Needs a REX origin statement.",ntmL:["Same EU measures as Germany: REACH-linked chemical limits (B220)", "CITES checks for exotic leather", "REX registration and origin statement to claim the GSP rate"],risk:"Small market for India (flow $8.1m) and a big data gap: France reports $18.5m of imports from India. Morocco, a nearby rival, holds 10.3% share.",rows:[['MFN duty','2.7%'],['India preference','0% under EU GSP (verified on EU Access2Markets, Dec 2025)'],['China','2.7%, no preference'],['Cambodia','2.7% as MacMap shows'],['Trade remedies','None']],ntm:'Same EU NTM set as Germany (B220 REACH-linked limits, CITES-related items).',status:'MacMap and EU Access2Markets, line 4201000090',route:'Sea via Le Havre or Antwerp. Morocco is a nearby rival (10.3% share).',extra:['GSP origin statement (REX registration)']},
+ Japan:{name:"Japan",chk:"Japan Customs tariff, 4201.00: WTO rate 5.3%, general 6.6%",pros:["0% preferential rate for India", "High price market: $51,933 per tonne", "Imports fell the least (-1% over five years vs -4% to -11% elsewhere)"],cons:["India shipped only 15 tonnes in 2025, so there is no proven channel", "Small market ($69m) and 1.1% India share", "Needs importer relationship and sample approval first", "Long voyage"],verdict:"Watch list. Revisit after the first UK orders.",tariff:"0% for India (preferential tariff). MFN rate is 5.3%.",ntmL:["No NTM data in MacMap for this line", "Japanese importer relationship and sample approval before any order"],risk:"India shipped only 15 tonnes to Japan in 2025, so there is no proven channel. A long voyage and a high-price, high-quality buyer.",rows:[['MFN duty','5.3%'],['India preference','0% (preferential tariff for India)'],['China','5.3%, no preference'],['Cambodia','0% (LDC preference, Japan Customs tariff)'],['Trade remedies','None']],ntm:'No NTM data in MacMap.',status:'Japan Customs tariff 4201.00 and MacMap',route:'No Suez detour, long sea voyage. India shipped only 15 tonnes in 2025 at $51,933 per tonne.',extra:['Japanese importer relationship and sample approval']}
 };
 const CHECK=[['REACH and restricted-substance test report (formaldehyde, PFAS, heavy metals)',1],['Leather and species declaration (no CITES-listed material)',1],['Origin proof ready for the tariff preference',1],['IEC, GST and LUT or refund route set up',1],['RoDTEP declared on the shipping bill',1],['Importer agreement with payment terms (advance or letter of credit)',1],['Sample approved by a buyer',1],['Packing, country-of-origin and care labels done',1],['Freight quote and cargo insurance in hand',1],['Pre-shipment inspection booked',1]];
 const SOURCES=[
@@ -278,7 +474,7 @@ const DEF={market:'UK',fob:15,fx:90,units:18000,workers:24,pm:45,perday:4,days:6
  rca_in:219.0,rca_itot:446600,rca_w:2442.9,rca_wtot:24166000};
 let S=JSON.parse(JSON.stringify(DEF));
 let SC=JSON.parse(JSON.stringify(BASE_SCORES));
-let CK={};let MKX=[];let accTab='UK';
+let CK={};let MKX=[];let accTab='UK';const KV=[];const KT={};const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 // fields: key,label,min,max,step,badge,basis
 const F_RCA=[['rca_in',"India exports of 420100 (USD m)",0,5000,0.1,'s','Trade Map'],['rca_itot',"India total exports (USD m)",1,2000000,100,'s','Trade Map'],['rca_w',"World exports of 420100 (USD m)",1,100000,0.1,'s','Trade Map'],['rca_wtot',"World total exports (USD m)",1,100000000,1000,'s','Trade Map']];
 const F_VOL=[['workers',"Skilled workers",1,200,1,'a','Small Kanpur unit, scaled up from 12'],['perday',"Bridles per worker per day",1,12,0.5,'a','About 2 hours of hand work each'],['days',"Working days per week",1,7,1,'a',''],['weeks',"Working weeks per year",20,52,1,'a','Festivals and repairs off'],['units',"Export units planned per year",0,120000,100,'a','Base 18,000 is about 65% of capacity'],['pm',"Plant and machinery (Rs lakh)",0,20000,5,'a','Stitching machines, cutting and finishing tools; own estimate. Used for the MSME class']];
@@ -292,8 +488,8 @@ const usd=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
 const nf=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const lk=v=>(v>=0?'+':'-')+'Rs '+Math.abs(v/1e5).toFixed(1)+' lakh';
 const cls=v=>v>=0?'pos':'neg';
-const BADGE={s:['sourced','b-s'],a:['assumed','b-a'],d:['dated or unverified','b-d']};
-function field(f){const [k,l,min,max,step,b,basis]=f;const bd=b?`<span class="badge ${BADGE[b][1]}" title="${basis}">${BADGE[b][0]}</span>`:'';return `<label class="f">${l}${bd}<input type="number" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}" inputmode="decimal">${basis?`<small>${basis}</small>`:''}</label>`}
+const BADGE={s:['sourced','b-s'],a:['assumed','b-a'],d:['dated','b-d']};
+function field(f){const [k,l,min,max,step,b,basis]=f;const bd=b?`<span class="badge ${BADGE[b][1]}" title="${basis}">${BADGE[b][0]}</span>`:'';return `<label class="f"><span class="fl">${l}${bd}</span><input type="number" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}" inputmode="decimal"><small>${basis||''}</small></label>`}
 function fillGrid(id,fs){$(id).innerHTML=fs.map(field).join('')}
 function fixedTotal(s){return (s.f_tests+s.f_fair+s.f_samples+s.f_mgr+s.f_over+s.f_mkt)*1e5}
 function varCost(s){return s.leather+s.hardware+s.labour+s.packing+s.qa+s.docs}
@@ -319,31 +515,52 @@ function rankWith(w){const e=scoresEff();const t=w.reduce((a,b)=>a+b,0)||1;retur
 function curW(){return [S.w0,S.w1,S.w2,S.w3,S.w4]}
 function rcaVal(){return (S.rca_in/S.rca_itot)/(S.rca_w/S.rca_wtot)}
 function band(v){return v<1?'No advantage':v<2?'Weak':v<4?'Medium':'Strong'}
+// ---------- KPI ANIMATION ----------
+function flashK(i){const el=$('kt'+i);if(!el||RM)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');clearTimeout(KT['f'+i]);KT['f'+i]=setTimeout(()=>el.classList.remove('flash'),900)}
+function kpi(i,val,fmt,sub,cls){
+ const b=$('kb'+i),prev=KV[i];KV[i]=val;$('ke'+i).textContent=sub||'';b.className=cls||'';
+ cancelAnimationFrame(KT[i]);
+ const num=typeof val==='number'&&isFinite(val);
+ if(!num||typeof prev!=='number'||!isFinite(prev)||RM){b.textContent=fmt(val);if(prev!==undefined&&prev!==val)flashK(i);return}
+ if(prev===val){b.textContent=fmt(val);return}
+ flashK(i);const t0=performance.now(),D=450;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=fmt(prev+(val-prev)*e);if(k<1)KT[i]=requestAnimationFrame(step);else b.textContent=fmt(val)};
+ KT[i]=requestAnimationFrame(step)}
+function insHtml(id,a,b,c,t){t=t||['What we see','Watch out','So what'];const el=$(id);if(el)el.innerHTML=`<div class="ins a"><h4>${t[0]}</h4>${a}</div><div class="ins b"><h4>${t[1]}</h4>${b}</div><div class="ins c"><h4>${t[2]}</h4>${c}</div>`}
 // ---------- RENDER ----------
 function render(){
  const R=calc(S),m=S.market,d=D[m],rc=rcaVal();
  // step 2
  $('rcaOut').innerHTML=`<div class="kpi"><b>${rc.toFixed(2)}</b><span>India RCA in 420100 (${band(rc)})</span></div><div class="kpi"><b>${nf(S.rca_in/S.rca_w*100,2)}%</b><span>India share of world exports</span></div><div class="kpi"><b>#2</b><span>India's world rank (China 39.4%)</span></div>`;
- $('rcaNote').innerHTML=rc>=4?'<div class="note ok">Strong on the class scale (above 4). Read it as India\'s average, not our factory\'s cost or quality.</div>':`<div class="note warn">${band(rc)} advantage on the class scale. Check your inputs against Trade Map.</div>`;
- $('priceTbl').innerHTML='<tr><th>Market</th><th class="n">India</th><th class="n">China</th><th class="n">India vs China</th><th>Read</th></tr>'+MK.map(k=>{const x=D[k];const t=typeof x.uvI==='number';return `<tr><td>${k}</td><td class="n">${t?'$'+nf(x.uvI):x.uvI}</td><td class="n">${t?'$'+nf(x.uvC):x.uvC}</td><td class="n ${x.pr<0?'pos':'neg'}">${(x.pr*100>=0?'+':'')+(x.pr*100).toFixed(0)}%</td><td>${x.pr<-0.02?'Price headroom':x.pr<0.1?'About level':'Priced above China'}</td></tr>`}).join('')+'<tr><td colspan="5"><small>World average about $16,350 per tonne. Germany exports at $28,660 and the Netherlands at $23,780, so quality sits above India. USA quantities are in units, not tonnes.</small></td></tr>';
- $('esiTbl').innerHTML='<tr><th>Rival</th><th class="n">ESI 2025</th><th class="n">ESI 2021</th><th>Treatment</th></tr>'+[['China',60.1,59.8,'Main rival. Cheapest at $11,500 per tonne.'],['Netherlands',46.2,53.9,'Re-export hub (exports $144.4m vs imports $145.2m). Excluded.'],['Germany',42.8,49.5,'Premium rival at $28,660 per tonne.'],['Viet Nam',40.4,48.7,'Rising rival in the US ($2.84 per unit).'],['Cambodia',29.4,31.2,'0% US duty under GSP.']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+ const gx=Math.max(0,Math.min(6,rc))/6*100;const gauge=`<div style="margin:.8rem 0 .4rem"><div style="position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex"><span style="width:16.7%;background:#cdc3ac"></span><span style="width:16.7%;background:#e6c27a"></span><span style="width:33.3%;background:#9cc3a6"></span><span style="width:33.3%;background:var(--good)"></span></div><div style="position:relative;height:16px"><span style="position:absolute;left:calc(${gx}% - 6px);top:0;font-size:12px;color:var(--ink)">&#9650;</span></div><div style="display:flex;font-size:.72rem;color:var(--mute)"><span style="width:16.7%">none</span><span style="width:16.7%">weak</span><span style="width:33.3%">medium</span><span style="width:33.3%">strong (4+)</span></div></div>`;
+ $('rcaNote').innerHTML=gauge+(rc>=4?'<div class="note ok">Strong on the class scale (above 4). Read it as India\'s average, not our factory\'s cost or quality.</div>':`<div class="note warn">${band(rc)} advantage on the class scale. Check your inputs against Trade Map.</div>`);
+ $('priceTbl').innerHTML='<tr><th>Market</th><th class="n">India</th><th class="n">China</th><th class="n">India vs China</th><th>Read</th></tr>'+MK.map(k=>{const x=D[k];const t=typeof x.uvI==='number';return `<tr><td>${k}</td><td class="n">${t?'$'+nf(x.uvI):x.uvI}</td><td class="n">${t?'$'+nf(x.uvC):x.uvC}</td><td class="n ${x.pr<0?'pos':'neg'}">${(x.pr*100>=0?'+':'')+(x.pr*100).toFixed(0)}%</td><td>${x.pr<-0.02?'Price headroom':x.pr<0.1?'About level':'Priced above China'}</td></tr>`}).join('')+'<tr><td colspan="5"><small>World average about $16,350 per tonne. Germany exports at $28,659 and the Netherlands at $23,783, so quality sits above India. USA quantities are in units, not tonnes.</small></td></tr>';
+ {const rows=MK.filter(k=>typeof D[k].uvI==='number');const mxv=Math.max(...rows.map(k=>Math.max(D[k].uvI,D[k].uvC)));
+ $('priceBars').innerHTML=rows.map(k=>`<div class="pr"><span>${k}</span><div><div class="barbg" style="margin-bottom:3px"><div class="bar" style="width:${(D[k].uvI/mxv*100).toFixed(0)}%"></div></div><div class="barbg"><div class="bar" style="width:${(D[k].uvC/mxv*100).toFixed(0)}%;background:var(--acc)"></div></div></div><b class="${D[k].pr<0?'pos':'neg'}">${(D[k].pr*100>=0?'+':'')+(D[k].pr*100).toFixed(0)}%</b></div>`).join('')+'<small>Green bar: India. Red bar: China. Right: India vs China. The USA is left out because its quantities are in units, not tonnes. Japan is a thin flow (15 tonnes).</small>';
+ const t1=rc>=4?['p','RCA '+rc.toFixed(2)+' is above 4: India is strongly specialised in this line.']:rc>=2?['w','RCA '+rc.toFixed(2)+' is medium. The edge is real but not large.']:['f','RCA '+rc.toFixed(2)+' is weak. India has no revealed edge here.'];
+ const pr=d.pr,t2=pr<-0.02?['p','India sells '+Math.abs(pr*100).toFixed(0)+'% below China in '+m+': room on price.']:pr<0.1?['w','India is level with China in '+m+': win on quality, not price.']:['f','India is priced above China in '+m+': a premium buyer is needed.'];
+ const t3=['w','China is the closest rival (ESI 60.1) and Germany the premium one (42.8). We chase the same buyers, so share must come from them.'];
+ const t4=m==='USA'?['f','No tariff preference for India in the USA: the edge has to come from price and quality alone.']:m==='Japan'?['w','0% for India, but the channel is unproven (15 tonnes in 2025).']:['p','Tariff edge in '+m+': 0% for India under '+(m==='UK'?'CETA':'EU GSP')+' vs '+d.mfn+'% for China.'];
+ const tk={p:'&#10003;',w:'!',f:'&times;'};
+ $('edgeTests').innerHTML='<h3 style="margin-top:0">Four tests for the edge</h3>'+[['Specialisation',t1],['Price',t2],['Rivals',t3],['Tariff',t4]].map(([n,t])=>`<div class="test"><span class="tk ${t[0]}">${tk[t[0]]}</span><span><b>${n}.</b> ${t[1]}</span></div>`).join('')+'<p class="mute" style="font-size:.85rem;margin-bottom:0">Green: supports the plan. Amber: watch it. Red: works against us.</p>';}
+ $('esiTbl').innerHTML='<tr><th>Rival</th><th class="n">ESI 2025</th><th style="width:26%">Overlap with India</th><th class="n">ESI 2021</th><th>Treatment</th></tr>'+[['China',60.1,59.8,'Main rival. Cheapest at $11,500 per tonne.'],['Netherlands',46.2,53.9,'Re-export hub (exports $144.4m vs imports $145.2m). Excluded.'],['Germany',42.8,49.5,'Premium rival at $28,659 per tonne.'],['Viet Nam',40.4,48.7,'Rising rival in the US ($2.84 per unit).'],['Cambodia',29.4,31.2,'0% US duty under GSP.']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td><div class="barbg"><div class="bar" style="width:${r[1]}%;background:${r[1]>=50?'var(--acc)':'var(--green)'}"></div></div></td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
  // step 3
  const e=scoresEff();
  $('scoreTbl').innerHTML='<tr><th>Market</th>'+CRIT.map(c=>`<th class="n">${c}</th>`).join('')+'<th class="n">Imports $m</th><th class="n">5y growth</th><th class="n">India share</th></tr>'+MK.map(k=>`<tr><td>${k}</td>`+e[k].map((v,i)=>`<td class="n"><input type="number" min="1" max="5" step="1" data-sc="${k}|${i}" value="${SC[k][i]}" style="width:3.2rem;padding:2px">${(S.gsp&&i===3&&(k==='Germany'||k==='France'))?'<small> +1</small>':''}</td>`).join('')+`<td class="n">${D[k].imp}</td><td class="n">${D[k].gr}%</td><td class="n">${D[k].share}%</td></tr>`).join('')+'<tr><td colspan="9"><small>Size: imports. Growth: 5-year import growth. Price: India unit value vs China. Access: tariff and rules (UK 0% under CETA, EU GSP 0% verified, Japan 0%, USA none). Route: freight and lane risk, own judgement.</small></td></tr>';
  const rk=rankWith(curW());const mx=rk[0].s;
- $('rank').innerHTML=(curW().reduce((x,y)=>x+y,0)===0?'<div class="note bad">All weights are zero, so the ranking means nothing. Raise at least one weight.</div>':'')+rk.map((r,i)=>`<div style="display:grid;grid-template-columns:80px 1fr 50px;gap:.5rem;align-items:center;margin:3px 0"><span>${i+1}. ${r.m}</span><div class="barbg"><div class="bar" style="width:${(r.s/5*100).toFixed(0)}%"></div></div><b>${r.s.toFixed(2)}</b></div>`).join('');
+ $('rank').innerHTML=(curW().reduce((x,y)=>x+y,0)===0?'<div class="note bad">All weights are zero, so the ranking means nothing. Raise at least one weight.</div>':'')+rk.map((r,i)=>{const P=[['1st','#c8372d','#fff'],['2nd','#2b5fa8','#fff'],['3rd','#e6c27a','#14281f'],['4th','#3f8f5f','#fff'],['5th','#d98aa8','#14281f']][i]||['',  '#999','#fff'];return `<div class="rk"><span class="ros" style="background:${P[1]};color:${P[2]}">${P[0]}</span><span class="rn">${r.m}</span><div class="barbg"><div class="bar" style="width:${(r.s/5*100).toFixed(0)}%;background:${P[1]}"></div></div><b>${r.s.toFixed(2)}</b></div>`}).join('');
  const sets=Object.entries(WSETS).map(([n,w])=>[n,rankWith(w||curW())]);
  $('robTbl').innerHTML='<tr><th>Weight set</th><th>1st</th><th>2nd</th><th>3rd</th></tr>'+sets.map(([n,r])=>`<tr><td>${n}</td>`+r.slice(0,3).map(x=>`<td>${x.m} ${x.s.toFixed(2)}</td>`).join('')+'</tr>').join('');
  const wins={};sets.slice(1).forEach(([,r])=>{wins[r[0].m]=(wins[r[0].m]||0)+1});const top=Object.entries(wins).sort((a,b)=>b[1]-a[1])[0];
  const gap=rk[0].s-rk[1].s;
  $('robNote').innerHTML=`<div class="note ${gap<0.1?'warn':'ok'}"><b>${top[0]}</b> wins ${top[1]} of ${sets.length-1} preset weight sets. Gap between 1st and 2nd with your weights: ${gap.toFixed(2)}${gap<0.1?' (too close to call: the answer turns on the GSP check and your weights).':'.'}</div>`;
- $('leaderNote').innerHTML=rk[0].m!==m?`<div class="note warn">Scorecard leader is <b>${rk[0].m}</b>, but you ship to <b>${m}</b>. ${m==='UK'?'The UK is the verified choice: its tariff is confirmed on the official UK Trade Tariff and it wins the risk-averse view.':''}</div>`:`<div class="note ok">Ship-to market matches the scorecard leader.</div>`;
+ $('leaderNote').innerHTML=rk[0].m!==m?`<div class="note warn">Scorecard leader is <b>${rk[0].m}</b>, but you ship to <b>${m}</b>. ${m==='UK'?'The UK is the starting market: 0% under the India–UK CETA, the UK and Indian trade figures match, and it wins the risk-averse view.':''}</div>`:`<div class="note ok">Ship-to market matches the scorecard leader.</div>`;
  // step 4
  const cp=R.capy,ut=cp?R.U/cp:0;
- $('volOut').innerHTML=`<div class="kpi"><b>${nf(cp)}</b><span>capacity (units per year)</span></div><div class="kpi"><b>${nf(R.U)}</b><span>planned export units</span></div><div class="kpi"><b class="${ut>1?'neg':ut>0.85?'':'pos'}">${(ut*100).toFixed(0)}%</b><span>utilisation</span></div><div class="kpi"><b>${usd(R.rev/S.fx)}</b><span>export revenue (Rs ${(R.rev/1e5).toFixed(1)} lakh)</span></div>`;
- {const inv=S.pm,turn=R.rev/1e5;const cl=(i,t)=>(i<=250&&t<=1000)?'Micro':(i<=2500&&t<=10000)?'Small':(i<=12500&&t<=50000)?'Medium':'Large';const c=cl(inv,turn);
+ $('volOut').innerHTML=`<div class="kpi"><b>${nf(S.workers*S.perday*S.days)}</b><span>units per week at full capacity</span></div><div class="kpi"><b>${nf(cp)}</b><span>capacity (units per year)</span></div><div class="kpi"><b>${nf(R.U)}</b><span>planned export units</span></div><div class="kpi"><b class="${ut>1?'neg':ut>0.85?'':'pos'}">${(ut*100).toFixed(0)}%</b><span>utilisation</span></div><div class="kpi"><b>${usd(R.rev/S.fx)}</b><span>export revenue (Rs ${(R.rev/1e5).toFixed(1)} lakh)</span></div>`;
+ {const inv=S.pm,turn=R.rev/1e5;const cl=(i,t)=>(i<=250&&t<=1000)?'Micro':(i<=2500&&t<=10000)?'Small':(i<=12500&&t<=50000)?'Medium':'Large';const c=cl(inv,turn);window.__msme=c;
  const msg=c==='Large'?'bad':'ok';const nxt=c==='Micro'?'Small at Rs 2.5 crore investment or Rs 10 crore turnover':c==='Small'?'Medium at Rs 25 crore investment or Rs 100 crore turnover':c==='Medium'?'Large at Rs 125 crore investment or Rs 500 crore turnover':'Outside MSME';
- $('msmeBox').innerHTML=`<div class="note ${msg}"><b>MSME class (revised 1 April 2025): ${c}.</b> Investment in plant and machinery Rs ${nf(inv)} lakh, turnover Rs ${nf(Math.round(turn))} lakh. You move up to ${nxt}. The class is set by the higher of the two, so growth is limited by the market (UK imports), not by MSME rules. Exports are excluded from the turnover test, so this is the cautious view. Micro, Small and Medium all keep MSME benefits.</div>`}
+ $('msmeBox').innerHTML=`<div class="note ${msg}"><b>MSME class (revised 1 April 2025): ${c}.</b> Investment in plant and machinery Rs ${nf(inv)} lakh, turnover Rs ${nf(Math.round(turn))} lakh. You move up to ${nxt}. The class is set by the higher of the two, so growth is limited by the market (UK imports), not by MSME rules. Exports are excluded from the turnover test, so this is the cautious view. Micro, Small and Medium all keep MSME benefits.</div><h4>Class limits (revised 1 April 2025)</h4><div class="wrap"><table><tr><th>Class</th><th class="n">Investment</th><th class="n">Turnover</th></tr><tr><td>Micro</td><td class="n">up to Rs 2.5 cr</td><td class="n">up to Rs 10 cr</td></tr><tr><td>Small</td><td class="n">up to Rs 25 cr</td><td class="n">up to Rs 100 cr</td></tr><tr><td>Medium</td><td class="n">up to Rs 125 cr</td><td class="n">up to Rs 500 cr</td></tr></table></div><p class="mute" style="font-size:.85rem">Your plant and machinery is Rs ${nf(inv/100,2)} crore and export turnover Rs ${nf(turn/100,2)} crore.</p>`}
  const flow=d.imp*d.share/100,usdM=R.U*S.fob/1e6;
  const sh=usdM/flow*100,shM=usdM/d.imp*100;
  $('topOut').innerHTML=`<div class="kpi"><b>$${d.imp}m</b><span>${m} imports of 420100</span></div><div class="kpi"><b>$${flow.toFixed(1)}m</b><span>India's flow (${d.share}% share)</span></div><div class="kpi"><b>${sh.toFixed(2)}%</b><span>our sales as share of India's flow</span></div><div class="kpi"><b>${shM.toFixed(2)}%</b><span>our sales as share of ${m} imports</span></div><div class="kpi"><b>${nf(Math.round(0.001*d.imp*1e6/S.fob))}</b><span>units at 0.1% of ${m} imports</span></div>`;
@@ -377,9 +594,13 @@ function render(){
  $('tornTbl').innerHTML='<tr><th>Driver</th><th class="n">Profit change</th><th style="width:40%">Size</th></tr>'+drv.map(x=>`<tr><td>${x[0]}</td><td class="n neg">${lk(x[1])}</td><td><div class="barbg"><div class="bar" style="width:${(Math.abs(x[1])/mxd*100).toFixed(0)}%;background:var(--bad)"></div></div></td></tr>`).join('');
  // step 6
  const a=ACCESS[accTab];
- $('accTabs').innerHTML=MK.map(k=>`<button data-acc="${k}" class="${k===accTab?'on':''}">${k}</button>`).join('');
+ $('accTabs').innerHTML=MK.map(k=>`<button data-acc="${k}" class="mk ${k===accTab?'on':''}">${k}</button>`).join('');
  {const dd=D[accTab],mfn=dd.mfn/100,units=S.units,valUsd=units*S.fob;const dutyUsd=valUsd*mfn;const pref=accTab!=='USA';
- $('accTbl').innerHTML=`<h3 style="margin-top:0">${a.name}</h3><p><b>Tariff:</b> ${a.tariff}</p><p><b>Non-tariff measures:</b></p><ul>${a.ntmL.map(x=>`<li>${x}</li>`).join('')}</ul><div class="note warn"><b>Main risk:</b> ${a.risk}</div><div class="kpis"><div class="kpi"><b>${dd.mfn}%</b><span>MFN duty rate</span></div><div class="kpi"><b>${usd(dutyUsd)}</b><span>${pref?'duty the buyer saves with our preference':'duty the buyer pays on our shipment'} (Rs ${(dutyUsd*S.fx/1e5).toFixed(1)} lakh)</span></div><div class="kpi"><b>${usd(valUsd)}</b><span>shipment value at FOB $${S.fob}</span></div></div><details><summary>Duty comparison, source and route</summary><div class="wrap"><table><tr><th colspan="2">${a.status}</th></tr>${a.rows.map(r=>`<tr><td style="width:34%">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}<tr><td>Non-tariff data</td><td>${a.ntm}</td></tr><tr><td>Route</td><td>${a.route} <span class="badge b-a">judgement</span></td></tr></table></div></details>`}
+ {const rr=a.rows.filter(r=>/^(China|Cambodia|Trade remedies)/.test(r[0]));
+ $('acc1').innerHTML=`<h3 style="margin-top:0">Tariff for India</h3><p style="margin:.2rem 0 .6rem">${a.tariff}</p><div class="kpis"><div class="kpi"><b>${usd(dutyUsd)}</b><span>${pref?'duty the buyer saves':'duty the buyer pays'} (Rs ${(dutyUsd*S.fx/1e5).toFixed(1)} lakh)</span></div><div class="kpi"><b>${usd(valUsd)}</b><span>shipment at FOB $${S.fob}</span></div></div><h4>Against rivals and remedies</h4><div class="wrap"><table>${rr.map(r=>`<tr><td style="width:34%">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`;}
+ $('acc3').innerHTML=`<h3 style="margin-top:0">Non-tariff measures</h3><ul>${a.ntmL.map(x=>`<li>${x}</li>`).join('')}</ul><p class="mute" style="font-size:.82rem;margin:.3rem 0 0">${a.ntm}</p>`;
+ $('acc4').innerHTML=`<h3 style="margin-top:0">Route and data check</h3><p style="margin:.2rem 0 .6rem">${a.route} <span class="badge b-a">judgement</span></p><p style="margin:.2rem 0 .6rem"><b>Alternative plan:</b> if ${accTab} stalls or freight spikes, send the next lot to ${(rk.find(x=>x.m!==accTab)||{m:'another market'}).m}, the next-best market on your scorecard (${(rk.find(x=>x.m!==accTab)||{s:0}).s.toFixed(2)}).</p><p class="mute" style="font-size:.85rem;margin:0"><b>Checked against:</b> ${a.chk}.${a.status?' '+a.status+'.':''}</p>`;
+ $('accC2').innerHTML=`<h3 style="margin-top:0">${a.name}: pros and cons</h3><h4 style="margin-top:.2rem">Pros</h4><ul>${a.pros.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Cons</h4><ul>${a.cons.map(x=>`<li>${x}</li>`).join('')}</ul>`}
  const items=CHECK.map(c=>c[0]).concat(ACCESS[m].extra.map(x=>x+' ('+m+')'));
 
  $('chkBox').innerHTML=`<p class="mute">Checklist for <b>${m}</b> (your chosen market).</p>`+items.map((t,i)=>`<label class="chk"><input type="checkbox" data-ck="${i}" ${CK[items[i]]?'checked':''}><span>${t}</span></label>`).join('');
@@ -387,10 +608,41 @@ function render(){
  // summary
  const eg=`${rc.toFixed(1)} · ${(d.pr*100>=0?'+':'')+(d.pr*100).toFixed(0)}% vs China`;
  window.__sum=[['Ship to',m],['Edge (RCA · price)',eg],['Export units',nf(R.U)+' ('+(ut*100).toFixed(0)+'% of capacity)'],['Export revenue',usd(R.rev/S.fx)+' (Rs '+(R.rev/1e5).toFixed(1)+' lakh)'],['Profit (base case)',lk(R.base)],['Break-even',isFinite(R.be)?nf(R.be)+' units':'none'],['Worst-case profit',lk(R.comb)],['Best-case profit',lk(R.up)],['Scorecard leader',curW().reduce((x,y)=>x+y,0)===0?'n/a (all weights zero)':rk[0].m+' '+rk[0].s.toFixed(2)],['Ready for the border',pct+'%']];
- $('sumRows').innerHTML=window.__sum.map(r=>{const isP=/Profit|Worst|Best/.test(r[0]);const neg=String(r[1]).startsWith('-');return `<div class="t"><span>${r[0]}</span><b class="${isP?(neg?'neg':'pos'):''} ${r[0]==='Profit (base case)'?'big':''}">${r[1]}</b></div>`}).join('');
- $('miniBar').textContent='Profit '+lk(R.base)+'  |  Break-even '+(isFinite(R.be)?nf(R.be):'none')+'  |  Worst '+lk(R.comb);
+ const ICO={horseshoe:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21C2 16 3 7 8 4.5C10 3.5 14 3.5 16 4.5C21 7 22 16 17 21"/><path d="M10 21C7 17 7 10 10 8C11 7.5 13 7.5 14 8C17 10 17 17 14 21"/></svg>`,rosette:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.5"/><path d="M9 14L7 22L10 20L11 22M15 14L17 22L14 20L13 22"/></svg>`,bridle:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 6 9 7 14L8.5 19M12 3C17 3 18 9 17 14L15.5 19M7.3 15H16.7M8.5 6.5H15.5"/><circle cx="8.5" cy="20.2" r="1.5"/><circle cx="15.5" cy="20.2" r="1.5"/></svg>`,buckle:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M12 6V18M1.5 10H6M1.5 14H6M18 10H22.5M18 14H22.5"/></svg>`,saddle:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12C6 12 7 7 10 7C13 7 14 12 21 9C21 13 18 16 12 16C7 16 4 15 3 12Z"/><path d="M10 16V20H14V16"/></svg>`,jump:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5M20 21V5M4 10H20M4 15H20"/></svg>`,pole:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5M20 21V5M5 19L19 12"/><path d="M4 9H6M18 9H20"/></svg>`,trophy:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H16V9C16 12 14 14 12 14C10 14 8 12 8 9Z"/><path d="M8 6H5C5 9 6 10 8 10M16 6H19C19 9 18 10 16 10M12 14V18M8 20.5H16M10 18H14"/></svg>`,stirrup:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H15M12 3V5.5M6.5 18C6.5 10 8.5 5.5 12 5.5C15.5 5.5 17.5 10 17.5 18"/><rect x="5" y="18" width="14" height="2.5" rx="1"/></svg>`};const SUMI=['horseshoe','rosette','bridle','buckle','saddle','jump','pole','trophy','rosette','stirrup'];$('sumRows').innerHTML=window.__sum.map((r,i)=>{const isP=/Profit|Worst|Best/.test(r[0]);const neg=String(r[1]).startsWith('-');return `<div class="r"><span class="ib${i%2?' red':''}">${ICO[SUMI[i]]||''}</span><span class="kl">${r[0]}</span><b class="${isP?(neg?'neg':'pos'):''}">${r[1]}</b></div>`}).join('');$('panelMk').textContent='Shipping to '+m;{const PL={UK:'Britain',USA:'America',Germany:'Germany',France:'France',Japan:'Japan'};$('heroWhere').textContent=PL[m]||m;const vb=$('verdict'),ok=R.base>=0&&isFinite(R.be);vb.classList.toggle('bad',!ok);if(ok){const cush=Math.max(0,Math.round((1-R.be/R.U)*100));$('verdT').textContent='Workable at '+nf(R.U)+' bridles';$('verdS').textContent='Break-even is '+nf(R.be)+', so volume can fall '+cush+'% before the plan loses money.'+(R.comb<0?' The worst case still loses Rs '+Math.abs(R.comb/1e5).toFixed(1)+' lakh.':'')}else{$('verdT').textContent='Not workable yet';$('verdS').textContent='The base case loses Rs '+Math.abs(R.base/1e5).toFixed(1)+' lakh'+(isFinite(R.be)?'. Break-even needs '+nf(R.be)+' bridles.':', and no volume breaks even at this price and cost.')}}
+ const CC=['#123d2e','#2b5fa8','#e6c27a','#c8372d','#8a8f98'];
+ {const w=curW(),tot=w.reduce((x,y)=>x+y,0)||1;
+  $('scoreBars').innerHTML='<div style="display:flex;gap:.9rem;flex-wrap:wrap;font-size:.8rem;margin-bottom:.6rem">'+CRIT.map((c,i)=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${CC[i]};margin-right:4px"></i>${c} ${Math.round(w[i]/tot*100)}%</span>`).join('')+'</div>'+rk.map(r=>`<div class="rk" style="grid-template-columns:84px minmax(0,1fr) 48px"><span class="rn">${r.m}</span><div class="barbg" style="display:flex;overflow:hidden;height:20px">${e[r.m].map((v,i)=>`<span title="${CRIT[i]}: score ${v} x weight ${Math.round(w[i]/tot*100)}%" style="display:block;height:100%;width:${(v*w[i]/tot/5*100).toFixed(2)}%;background:${CC[i]}"></span>`).join('')}</div><b>${r.s.toFixed(2)}</b></div>`).join('');}
+ {const mxv=Math.max(R.capy,R.U,isFinite(R.be)?R.be:0,1);const row=(l,v,c)=>`<div class="wrow" style="grid-template-columns:130px 1fr 70px"><span>${l}</span><div class="barbg"><div class="bar" style="width:${Math.min(100,v/mxv*100).toFixed(1)}%;background:${c}"></div></div><b>${nf(Math.round(v))}</b></div>`;
+  $('volBars').innerHTML=row('Capacity',R.capy,'var(--green)')+row('Planned units',R.U,R.U>R.capy?'var(--bad)':'var(--blue)')+(isFinite(R.be)?row('Break-even',R.be,'var(--warn)'):'<p class="mute">No break-even at this price.</p>')+`<p class="mute" style="font-size:.82rem;margin-bottom:0">Units per year. The plan is safe when the planned bar is longer than break-even and shorter than capacity.</p>`;
+  const sx=Math.max(0,Math.min(20,sh));$('shareGauge').innerHTML=`<div style="position:relative;height:16px;border-radius:8px;overflow:hidden;display:flex;margin-top:.5rem"><span style="width:10%;background:#9cc3a6"></span><span style="width:40%;background:#e6c27a"></span><span style="width:25%;background:#e8a55b"></span><span style="width:25%;background:#d9776c"></span></div><div style="position:relative;height:18px"><span style="position:absolute;left:calc(${sx/20*100}% - 6px);font-size:12px">&#9650;</span></div><div style="display:flex;font-size:.72rem;color:var(--mute)"><span style="width:10%">&lt;2%</span><span style="width:40%">2 to 10%: believable</span><span style="width:25%">10 to 15%</span><span style="width:25%">15%+</span></div><p style="margin:.6rem 0 0"><b>${sh.toFixed(2)}%</b> of India's flow to ${m} at ${usd(R.U*S.fob)}. ${bn}</p>`;}
+ {const steps=[['Price',R.p,1],['Leather',-S.leather],['Hardware',-S.hardware],['Labour',-S.labour],['Packing',-S.packing],['Testing',-S.qa],['Docs',-S.docs],['RoDTEP',R.r]];let run=0;const bars=[];steps.forEach((st,i)=>{if(i===0){bars.push([st[0],0,st[1],'tot']);run=st[1]}else{bars.push([st[0],run,run+st[1],st[1]<0?'neg':'pos']);run+=st[1]}});bars.push(['Contribution',0,run,'tot2']);
+  const lo=Math.min(0,...bars.map(b=>Math.min(b[1],b[2]))),hi=Math.max(...bars.map(b=>Math.max(b[1],b[2])),1);const W=640,H=250,pl=10,pr=10,pt=22,pb=34,bw=(W-pl-pr)/bars.length;const Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Waterfall of price into costs and contribution per bridle"><line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".4"/>`;
+  bars.forEach((b,i)=>{const x=pl+i*bw+bw*.15,w=bw*.7,y1=Y(Math.max(b[1],b[2])),y2=Y(Math.min(b[1],b[2]));const col=b[3]==='tot'?'var(--green)':b[3]==='tot2'?(b[2]>=0?'var(--good)':'var(--bad)'):b[3]==='neg'?'var(--bad)':'var(--blue)';const val=b[3]==='tot'||b[3]==='tot2'?b[2]:b[2]-b[1];g+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(1,y2-y1)}" rx="3" fill="${col}"/><text x="${x+w/2}" y="${y1-5}" text-anchor="middle">${val>=0?(b[3]==='pos'?'+':''):'-'}${nf(Math.abs(Math.round(val)))}</text><text x="${x+w/2}" y="${H-14}" text-anchor="middle" class="mute">${b[0]}</text>`});
+  $('wfChart').innerHTML=g+'</svg><p class="mute" style="font-size:.82rem;margin:.3rem 0 0">Contribution per bridle is what is left to cover fixed costs of Rs '+(R.F/1e5).toFixed(1)+' lakh.</p>';}
+ {const mx6=6;$('dutyChart').innerHTML='<div style="display:flex;gap:.9rem;font-size:.8rem;margin-bottom:.5rem"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--acc);margin-right:4px"></i>Other suppliers (MFN)</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green);margin-right:4px"></i>India</span></div>'+MK.map(k=>{const mf=D[k].mfn,ind=k==='USA'?mf:0;return `<div class="rk" style="grid-template-columns:70px minmax(0,1fr) 92px;${k===accTab?'font-weight:600':''}"><span class="rn">${k}</span><div><div class="barbg" style="margin-bottom:3px"><div class="bar" style="width:${(mf/mx6*100).toFixed(0)}%;background:var(--acc)"></div></div><div class="barbg"><div class="bar" style="width:${Math.max(ind/mx6*100,ind?1:0).toFixed(0)}%;background:var(--green)"></div></div></div><b style="font-size:.9rem">${mf}% / ${ind}%</b></div>`}).join('')+'<p class="mute" style="font-size:.82rem;margin:.4rem 0 0">Right: other suppliers / India. Without proof of origin, India pays the MFN rate too.</p>';}
+ {const U=[['India',11970,'var(--green)'],['China',11500,'var(--acc)'],['World average',16350,'#8a8f98'],['Netherlands',23783,'#c9bda0'],['Germany',28659,'#c9bda0']];const mu=28659;
+  $('uvChart').innerHTML=U.map(r=>`<div class="wrow" style="grid-template-columns:110px 1fr 70px"><span>${r[0]}</span><div class="barbg"><div class="bar" style="width:${(r[1]/mu*100).toFixed(0)}%;background:${r[2]}"></div></div><b>${nf(r[1])}</b></div>`).join('')+`<p style="margin:.6rem 0 0">India sells <b>${Math.abs((11970/16350-1)*100).toFixed(0)}% below</b> the world average and ${((11970/11500-1)*100).toFixed(0)}% above China. Germany sells at 2.4 times India's price, so the premium end of the market is a quality play, not ours today.</p><p class="mute" style="font-size:.82rem;margin:.3rem 0 0">World average is approximate, built from Trade Map value and quantity.</p>`;}
+ $('mkbar').innerHTML=MK.map(k=>`<button class="mk ${k===m?'on':''}" data-mk="${k}">${k}</button>`).join('');
+ kpi(0,m,v=>v,'Scorecard leader: '+(curW().reduce((x,y)=>x+y,0)===0?'n/a':rk[0].m),'');
+ kpi(1,R.U,v=>nf(Math.round(v)),(ut*100).toFixed(0)+'% of capacity','');
+ kpi(2,R.rev/S.fx,v=>usd(v),'Rs '+(R.rev/1e5).toFixed(1)+' lakh','');
+ kpi(3,R.base/1e5,v=>(v>=0?'+':'-')+'Rs '+Math.abs(v).toFixed(1)+' L',(R.rev?(R.base/R.rev*100).toFixed(1):0)+'% margin',R.base>=0?'up':'dn');
+ kpi(4,isFinite(R.be)?R.be:'none',v=>typeof v==='number'?nf(Math.round(v)):'none',isFinite(R.be)&&cp?(R.be/cp*100).toFixed(0)+'% of capacity':'',''); 
+ kpi(5,R.comb/1e5,v=>(v>=0?'+':'-')+'Rs '+Math.abs(v).toFixed(1)+' L','combined stress',R.comb>=0?'up':'dn');
+ $('homerank').innerHTML=rk.map((r,i)=>`<div class="rk"><span class="ros" style="background:${['#c8372d','#2b5fa8','#e6c27a','#3f8f5f','#d98aa8'][i]};color:${i===2||i===4?'#14281f':'#fff'}">${['1st','2nd','3rd','4th','5th'][i]}</span><span class="rn">${r.m}</span><div class="barbg"><div class="bar" style="width:${(r.s/5*100).toFixed(0)}%"></div></div><b>${r.s.toFixed(2)}</b></div>`).join('');
+ {const gp=rk[0].s-rk[1].s,A=ACCESS[accTab],dr=drv[0];const sign=x=>x;
+  insHtml('ins0',`Shipping to <b>${m}</b>: ${nf(R.U)} bridles, ${(ut*100).toFixed(0)}% of capacity, base profit ${lk(R.base)}.`,`The combined worst case is ${lk(R.comb)}.`,isFinite(R.be)?`Break-even is ${nf(R.be)} units, so volume can fall ${Math.max(0,Math.round((1-R.be/R.U)*100))}% before the plan loses money.`:'At this price the plan has no break-even. Fix price or cost first.');
+  insHtml('ins1',"The world code 420100 is the same in every country. India's own line is 42010000.","420100 also covers leads, muzzles and dog coats, so world totals overstate bridles.","Use 420100 to compare countries and each importer's own line for the tariff.");
+  insHtml('ins2',`RCA is <b>${rc.toFixed(2)}</b> (${band(rc)}). India holds ${nf(S.rca_in/S.rca_w*100,1)}% of world exports.`,`China is the closest rival (ESI 60.1). In ${m} India is ${d.pr<0?Math.abs(d.pr*100).toFixed(0)+'% below':(d.pr*100).toFixed(0)+'% above'} China on price.`,d.pr<-0.02?'There is room to price up or win on cost. Sell craft and reliability.':d.pr<0.1?'Prices are level, so win on quality, finish and the tariff.':'India is priced above China here. Aim at premium buyers only.');
+  insHtml('ins3',`Scorecard leader: <b>${rk[0].m}</b> at ${rk[0].s.toFixed(2)}.`,`Gap to ${rk[1].m} is ${gp.toFixed(2)}${gp<0.1?', too close to call':''}.`,m===rk[0].m?`You ship to ${m}, which matches the scorecard.`:`You ship to ${m}. That is a risk-based choice, not the score winner.`);
+  insHtml('ins4',`${nf(R.U)} units is ${(ut*100).toFixed(0)}% of capacity and ${sh.toFixed(2)}% of India's flow to ${m}.`,bn,`Size class: <b>${window.__msme}</b>. ${window.__msme==='Large'?'This is above the MSME limits.':'Still inside MSME benefits.'}`);
+  insHtml('ins5',`Base profit ${lk(R.base)}. Break-even ${isFinite(R.be)?nf(R.be)+' units':'none'}.`,`Combined worst case ${lk(R.comb)}. A price war gives ${lk(R.war)}.`,`Biggest swing: ${dr[0].toLowerCase()} (${lk(dr[1])}).`);
+  {const ind=accTab==='USA'?D.USA.mfn+'% (no preference)':'0% (preferential)';const val=S.units*S.fob*D[accTab].mfn/100;const gap=window.__items.find(x=>!CK[x]);
+  insHtml('ins6',`<b>${A.verdict}</b>`,A.risk,`India pays ${ind} against an MFN rate of ${D[accTab].mfn}%. ${accTab==='USA'?'The buyer pays':'If the preference claim fails, the buyer pays'} ${usd(val)} on this shipment. Checklist for ${m}: ${pct}% done${gap?'. Next gap: '+gap:''}.`,['Final verdict','Watch out','So what']);}}
+
  $('heroProd').textContent='Leather bridle with reins';
- $('edgeCard').innerHTML=`<h3 style="margin-top:0">Price headroom in ${m}</h3><p>India's unit value in ${m}: <b>${typeof d.uvI==='number'?'$'+nf(d.uvI)+' per tonne':d.uvI}</b>. China's: <b>${typeof d.uvC==='number'?'$'+nf(d.uvC)+' per tonne':d.uvC}</b> (Trade Map 2025, importer-reported).</p><div class="hugeN ${d.pr<=0?'pos':'neg'}">${(d.pr*100>=0?'+':'')+(d.pr*100).toFixed(0)}%</div><p>${d.pr<-0.02?'India sells below China here, so there is room to price up or win on cost. Sell craft and reliability, not the lowest price.':d.pr<0.1?'India is priced about level with China. Win on quality, finish and the 0% tariff.':'India is priced well above China here. Only a premium or niche buyer will pay it.'}</p>`;
+ $('edgeCard').innerHTML=`<h3 style="margin-top:0">Price headroom in ${m}</h3><p>India's unit value in ${m}: <b>${typeof d.uvI==='number'?'$'+nf(d.uvI)+' per tonne':d.uvI}</b>. China's: <b>${typeof d.uvC==='number'?'$'+nf(d.uvC)+' per tonne':d.uvC}</b> (Trade Map 2025, importer-reported).</p>${typeof d.uvI==='number'?`<div class="pc"><div class="pr" style="grid-template-columns:60px minmax(0,1fr)"><span>India</span><div class="barbg"><div class="bar" style="width:${(d.uvI/Math.max(d.uvI,d.uvC)*100).toFixed(0)}%"></div></div></div><div class="pr" style="grid-template-columns:60px minmax(0,1fr)"><span>China</span><div class="barbg"><div class="bar" style="width:${(d.uvC/Math.max(d.uvI,d.uvC)*100).toFixed(0)}%;background:var(--acc)"></div></div></div></div>`:''}<div class="hugeN ${d.pr<=0?'pos':'neg'}">${(d.pr*100>=0?'+':'')+(d.pr*100).toFixed(0)}%</div><p>${d.pr<-0.02?'India sells below China here, so there is room to price up or win on cost. Sell craft and reliability, not the lowest price.':d.pr<0.1?'India is priced about level with China. Win on quality, finish and the 0% tariff.':'India is priced well above China here. Only a premium or niche buyer will pay it.'}</p><p class="mute" style="font-size:.85rem">World average unit value is about $16,350 per tonne. Price headroom means India can hold or raise its price and still be cheaper than the main rival.</p>`;
  F_W.forEach(([k])=>{const tot=curW().reduce((x,y)=>x+y,0)||1;const el=$('wv_'+k);if(el)el.textContent=Math.round(S[k]/tot*100)+'%'});
  document.querySelectorAll('#presets button').forEach(bt=>{const w=WSETS[bt.dataset.preset];bt.classList.toggle('on',JSON.stringify(w)===JSON.stringify(curW()))});
 }
@@ -419,8 +671,11 @@ function init(){
  fillGrid('rcaIn',F_RCA);fillGrid('volIn',F_VOL);fillGrid('costIn',F_COST);fillGrid('fixIn',F_FIX);fillGrid('stIn',F_ST);
  $('wIn').innerHTML=F_W.map(([k,l])=>`<div class="wrow"><span>${l}</span><input type="range" data-k="${k}" min="0" max="60" step="5" value="${S[k]}" aria-label="${l} weight"><b id="wv_${k}"></b></div>`).join('');
  $('presets').innerHTML=Object.keys(WSETS).filter(n=>WSETS[n]).map(n=>`<button data-preset="${n}">${n.replace(/ \(.*\)/,'')}</button>`).join('');
- $('market').innerHTML=MK.map(k=>`<option ${k===S.market?'selected':''}>${k}</option>`).join('');
+ $('kpis').innerHTML=['Ship to','Export units','Revenue (FOB)','Base profit','Break-even','Worst case'].map((l,i)=>`<div class="k" id="kt${i}"><label>${l}</label><b id="kb${i}">-</b><em id="ke${i}"></em></div>`).join('');
+ KV.length=0;
  $('srcList').innerHTML=SOURCES.map(s=>s[1]?`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`:`<li>${s[0]}</li>`).join('');
+ const order=[['home','Overview'],['product','Product and code'],['edge','Prove the edge'],['markets','Pick the market'],['volume','How much'],['money','Money and risk'],['access','Can we get in'],['sources','Data and sources']];
+ order.forEach(([k],i)=>{const sec=document.querySelector('section.step[data-tab="'+k+'"]');if(!sec||sec.querySelector('.pager'))return;const pv=order[i-1],nx=order[i+1];sec.insertAdjacentHTML('beforeend','<div class="pager">'+(pv?`<a class="pv" href="#${pv[0]}"><small>&larr; Previous</small><b>${pv[1]}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx[0]}"><small>Next &rarr;</small><b>${nx[1]}</b></a>`:'')+'</div>')});
  render();
 }
 document.addEventListener('input',ev=>{
@@ -431,19 +686,20 @@ document.addEventListener('input',ev=>{
  else if(t.dataset.ck!==undefined){CK[window.__items[+t.dataset.ck]]=t.checked;render()}
 });
 document.addEventListener('change',ev=>{const t=ev.target;
- if(t.id==='market'){S.market=t.value;accTab=t.value;render()}
- else if(t.dataset.k&&t.type==='number'){let v=parseFloat(t.value);const mn=parseFloat(t.min),mx=parseFloat(t.max);if(isNaN(v))v=DEF[t.dataset.k];v=Math.min(mx,Math.max(mn,v));S[t.dataset.k]=v;t.value=v;render()}
+ if(t.dataset.k&&t.type==='number'){let v=parseFloat(t.value);const mn=parseFloat(t.min),mx=parseFloat(t.max);if(isNaN(v))v=DEF[t.dataset.k];v=Math.min(mx,Math.max(mn,v));S[t.dataset.k]=v;t.value=v;render()}
 });
 document.addEventListener('click',ev=>{const t=ev.target;
- if(t.dataset.acc){accTab=t.dataset.acc;render()}
+ if(t.dataset.mk){S.market=t.dataset.mk;accTab=t.dataset.mk;render()}
+ else if(t.dataset.acc){accTab=t.dataset.acc;render()}
  else if(t.dataset.preset){const w=WSETS[t.dataset.preset];['w0','w1','w2','w3','w4'].forEach((k,i)=>{S[k]=w[i];const el=document.querySelector('[data-k='+k+']');if(el)el.value=w[i]});render()}
  else if(t.closest&&t.closest('[data-tab]')&&t.closest('[data-tab]').tagName==='A'){/* handled by hashchange */}
  else if(t.id==='resetBtn'){S=JSON.parse(JSON.stringify(DEF));SC=JSON.parse(JSON.stringify(BASE_SCORES));CK={};accTab=S.market;init();$('gspOk').checked=S.gsp}
- else if(t.id==='copyBtn'){const txt='Kanpur saddlery export plan\n'+window.__sum.map(r=>r[0]+': '+r[1]).join('\n');const box=$('copyBox');box.value=txt;box.style.display='block';box.select();let ok=false;try{navigator.clipboard.writeText(txt).then(()=>{$('copyMsg').textContent='Copied.'},()=>{$('copyMsg').textContent='Select the text above and copy it.'});ok=true}catch(e){}if(!ok)$('copyMsg').textContent='Select the text above and copy it.'}
+
 });
 init();
-const TABS=['product','edge','markets','volume','money','access'];
-function showTab(){let h=(location.hash||'').replace('#','');if(!TABS.includes(h))h='product';document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.dataset.tab===h));document.querySelectorAll('nav.steps a').forEach(a=>{const on=a.dataset.tab===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const nv=document.querySelector('nav.steps');if(nv&&window.scrollY>nv.offsetTop)window.scrollTo({top:nv.offsetTop-4});}
+const TABS=['home','product','edge','markets','volume','money','access','sources'];
+let lastTab=null;
+function showTab(){let h=(location.hash||'').replace('#','');if(!TABS.includes(h))h='home';document.querySelectorAll('section.step').forEach(x=>x.classList.toggle('on',x.dataset.tab===h));document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.tab===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(lastTab!==null&&lastTab!==h)window.scrollTo({top:0});lastTab=h;}
 window.addEventListener('hashchange',showTab);showTab();
 
 </script>
